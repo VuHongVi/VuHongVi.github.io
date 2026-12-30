@@ -465,6 +465,7 @@ main#top{padding-top:96px}
 dialog.pd{background:var(--surface);border-color:var(--line2)}
 dialog.pd::backdrop{background:var(--backdrop)}
 footer{font:var(--hud);letter-spacing:.08em}
+footer.wrap{padding-top:22px;padding-bottom:40px}
 
 /* project fan */
 .fan{position:relative;height:500px;padding-bottom:0;margin:24px 0 8px;overflow-x:clip;overflow-y:visible}
@@ -518,8 +519,7 @@ footer{font:var(--hud);letter-spacing:.08em}
 .card .bl{grid-column:4;grid-row:2;align-self:start}
 @media(max-width:960px){.card{grid-template-columns:160px minmax(0,1fr)}.card .th{grid-row:1/4}.card .dm,.card h3,.card p{grid-column:2;grid-row:auto}.card .big,.card .bl{grid-column:2;grid-row:auto}}
 @media(max-width:560px){.card{grid-template-columns:1fr}.card .th{grid-row:auto;grid-column:1}.card .dm,.card h3,.card p,.card .big,.card .bl{grid-column:1}}
-.line{height:300px;--belt:196px}
-.stn::after{top:118px;height:calc(var(--belt) - 118px - var(--th) - 8px)}
+@media(min-width:861px){.line{height:300px;--belt:196px}.stn::after{top:118px;height:calc(var(--belt) - 118px - var(--th) - 8px)}}
 .stn p{display:none}
 #lab{margin-top:40px}
 @media(max-width:900px){.proof{margin:24px 0 0;max-width:none}.proof dt{font-size:28px}.tldr{grid-template-columns:1fr}}
@@ -542,6 +542,7 @@ footer{font:var(--hud);letter-spacing:.08em}
 .lb.cap{font:var(--hud);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .lb.l{transform:none}
 .lb.cap{text-align:center}
+.lb .dsh{display:inline-block;width:20px;margin-right:7px;vertical-align:middle;border-top:1.5px dashed var(--err)}
 .lb.err{color:var(--err2)}
 .lb.ok{color:var(--ok2)}
 .rule{position:absolute;left:6%;right:6%;height:0;border-top:1.5px dashed var(--err);opacity:0;transition:opacity .5s,top .9s cubic-bezier(.65,0,.35,1)}
@@ -692,7 +693,7 @@ html.vt-theme::view-transition-new(root){z-index:2}
 .cdr div:last-child dd{color:var(--ink)}
 .cs{margin:auto 0 0;font:500 12px/1.5 var(--mono);color:var(--mute)}
 @media(max-width:960px){.cgrid{grid-template-columns:1fr}.cases-h{grid-template-columns:1fr}}
-@media(max-width:560px){.case{padding:20px 16px}.cdr{grid-template-columns:1fr}.ph{grid-template-columns:1fr 52px 1fr 52px 1fr;height:180px}.pcol b{font-size:20px}.pcol em,.pd2{font-size:12px}.chn li{grid-template-columns:62px minmax(0,1fr)}.chn b{font-size:22px}.sll{font-size:13px}.sll b{font-size:13px}.shr{--lw:72px}}
+@media(max-width:560px){.case{padding:20px 16px}.cdr{grid-template-columns:1fr}.ph{grid-template-columns:1fr 52px 1fr 52px 1fr;height:180px}.pcol b{font-size:20px}.pcol em,.pd2{font-size:12px}.chn li{grid-template-columns:62px minmax(0,1fr)}.chn b{font-size:22px}.sll{font-size:13px}.sll b{font-size:13px}.shr{--lw:72px}.sbar .ab{display:none}}
 /* portrait */
 .exp-head{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px 40px;align-items:start;padding-bottom:36px;border-bottom:1px solid var(--line)}
 .me{margin:0}
@@ -777,10 +778,10 @@ html.vt-theme::view-transition-new(root){z-index:2}
 .sq-chart{min-height:120px}
 .sq-chart .cb{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:4px 10px;align-items:center;font:12px var(--sans);color:var(--soft);margin-bottom:5px}
 .sq-chart .cb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sq-chart .tr{position:relative;height:14px}
+.sq-chart .tr{position:relative;height:14px;font:12px var(--mono);margin-right:calc(var(--vw,8)*1ch + 8px)}
 .sq-chart .tr i{position:absolute;top:0;bottom:0;background:var(--ok)}
 .sq-chart .tr i.n{background:var(--err)}
-.sq-chart .tr em{position:absolute;top:-1px;font:12px var(--mono);font-style:normal;color:var(--ink);white-space:nowrap}
+.sq-chart .tr em{position:absolute;top:-1px;margin-left:6px;font:12px var(--mono);font-style:normal;color:var(--ink);white-space:nowrap}
 .sq-chart .ct{font:var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 .sq-chart svg{width:100%;height:200px;display:block}
 @media(max-width:900px){.sq-grid,.sq-res{grid-template-columns:1fr}.sq-q{grid-template-columns:1fr 1fr}.sq-sch{margin-left:0}.sq-sch div{left:16px;right:16px}}
@@ -1000,7 +1001,7 @@ html.vt-theme::view-transition-new(root){z-index:2}
   </div>
  </section>
 </main>
-<footer class="wrap"><span data-t2="foot">Số liệu ở màn hình đầu là dữ liệu minh họa. Số liệu dự án lấy từ bộ dữ liệu công khai, nguồn ghi trong từng repo.</span> © 2026 Vũ Hồng Vị</footer>
+<footer class="wrap"><span data-t2="foot">Mục “Thử làm hỏng dữ liệu của tôi” là dữ liệu minh họa. Số liệu dự án lấy từ bộ dữ liệu công khai, nguồn ghi trong từng repo. Riêng pipeline đơn hàng và quảng cáo Meta chạy trên dữ liệu kinh doanh thật nên tôi không đưa số liệu lên đây.</span> © 2026 Vũ Hồng Vị</footer>
 
 <dialog class="pd" id="pd" aria-labelledby="pdT"><div class="in"><button type="button" class="x" id="pdX" aria-label="Đóng">×</button><div id="pdB"></div></div></dialog>
 
@@ -1230,7 +1231,7 @@ const S={
  conK:{vi:"Liên hệ",en:"Contact"},conT:{vi:"Tôi đang tìm vị trí Data Analyst ở Hà Nội.",en:"I am looking for a Data Analyst role in Hanoi."},
  copy:{vi:"Sao chép email",en:"Copy email"},copied:{vi:"Đã sao chép",en:"Copied"},copyFail:{vi:"Đã chọn sẵn, bấm Ctrl+C",en:"Selected, press Ctrl+C"},
  cv:{vi:"Tải CV (PDF)",en:"Download CV (PDF)"},
- foot:{vi:"Số liệu ở màn hình đầu là dữ liệu minh họa. Số liệu dự án lấy từ bộ dữ liệu công khai, nguồn ghi trong từng repo.",en:"The numbers on the first screen are illustrative. Project numbers come from public datasets; sources are listed in each repo."},
+ foot:{vi:"Mục “Thử làm hỏng dữ liệu của tôi” là dữ liệu minh họa. Số liệu dự án lấy từ bộ dữ liệu công khai, nguồn ghi trong từng repo. Riêng pipeline đơn hàng và quảng cáo Meta chạy trên dữ liệu kinh doanh thật nên tôi không đưa số liệu lên đây.",en:"The “Try to break my data” section uses illustrative data. Project numbers come from public datasets; sources are listed in each repo. The orders and Meta Ads pipeline runs on real business data, so I show no figures from it."},
  all:{vi:"Tất cả",en:"All"},open:{vi:"Xem chi tiết →",en:"Open →"},close:{vi:"Đóng",en:"Close"},
  q:{vi:"Câu hỏi",en:"Question"},a:{vi:"Trả lời",en:"Answer"},data:{vi:"Dữ liệu",en:"Data"},check:{vi:"Kiểm tra",en:"Checked by"},
  found:{vi:"Phát hiện chính",en:"Key findings"},gh:{vi:"Xem trên GitHub ↗",en:"View on GitHub ↗"},
@@ -1481,7 +1482,7 @@ function caseChart(c,i){
  }
  if(c.ch==="share"){
   const R=[[{vi:"Lead",en:"Leads"},22],[{vi:"Người mua",en:"Buyers"},43]];
-  h=`<div class="shr">${R.map(r=>`<div class="srow"><span class="sk2">${tx(r[0])}</span><span class="sbar"><i style="width:${r[1]}%"><em>A + B ${r[1]}%</em></i></span></div>`).join("")}<span class="sx" style="left:calc(var(--lw) + (100% - var(--lw)) * .43)"></span></div>`;
+  h=`<div class="shr">${R.map(r=>`<div class="srow"><span class="sk2">${tx(r[0])}</span><span class="sbar"><i style="width:${r[1]}%"><em><span class="ab">A + B </span>${r[1]}%</em></i></span></div>`).join("")}<span class="sx" style="left:calc(var(--lw) + (100% - var(--lw)) * .43)"></span></div>`;
  }
  return `<figure class="cch"><figcaption>${tx(c.cap)}</figcaption>${h}${c.how?`<p class="cx">${tx(c.how)}</p>`:""}</figure>`;
 }
@@ -1626,7 +1627,7 @@ const T={
   es:["−17%","doanh thu thuần sau khi tắt kênh,","so với cửa hàng khác cùng tuần","Dải màu: khoảng 95%","−8 tuần","tắt kênh","+8 tuần"],
   be:"Hòa vốn 2,50 USD (biên 40%)",unpaid:["67% chi tiêu<br>chưa hòa vốn","41% chi tiêu<br>chưa hòa vốn","75% chi tiêu<br>chưa hòa vốn"],
   s3:"11 / 73 cửa hàng",s3b:"mang 80% lợi ích tăng thêm",cum:"lợi ích cộng dồn",lg:["11 cửa hàng đầu","62 cửa hàng còn lại","17 cửa hàng giữ nguyên"],
-  st:[["Theo từng cửa hàng","73 cửa hàng đổi, 0 cửa hàng thiệt"],["Cân bằng Meta và Shopping","59 cửa hàng đổi, 35 cửa hàng thiệt"],["Chuyển Meta sang Shopping","59 cửa hàng đổi, 40 cửa hàng thiệt"]],stx:"Vạch ngang: khoảng 95%",
+  st:[["Theo từng cửa hàng","73 cửa hàng đổi, 0 thiệt"],["Cân bằng Meta và Shopping","59 cửa hàng đổi, 35 thiệt"],["Chuyển Meta sang Shopping","59 cửa hàng đổi, 40 thiệt"]],stx:"Vạch ngang: khoảng 95%",
   wk:["2 tuần","4 tuần","6 tuần","8 tuần"],tp:["Khả năng thấy hiệu quả","Doanh thu dự kiến mất trong lúc thử"],
   sc:["2.708 tháng","bán hàng có chạy quảng cáo, mỗi chấm<br>là một tháng của một cửa hàng","Chi quảng cáo mỗi tháng (USD, thang log)","Doanh thu thuần mỗi tháng","100","10.000","1 triệu","10.000","1 triệu"],
   steps:[
@@ -1657,6 +1658,7 @@ const T={
   ]}
 };
 let cur=-1;
+const hp=px=>px/(plot.clientHeight||300)*100; /* pixels as % of the plot height */
 function lab(k,txt,x,y,cls,color){const d=LB[k];d.style.right="";d.style.transform="";d.innerHTML=txt;d.className="lb "+(cls||"");d.style.left=x+"%";d.style.top=y+"%";d.style.opacity=1;if(color)d.style.color=color;else d.style.color=""}
 function apply(){
  MK.forEach(m=>{const t=m.__t;if(!t)return;m.style.left=t.l+"%";m.style.top=t.t+"%";m.style.width=t.w+"%";m.style.height=t.h+"%";m.style.opacity=t.o;m.style.backgroundColor=t.bg;m.style.borderRadius=t.r;m.style.borderColor=t.bc||"transparent";m.style.borderStyle=t.bs||"solid"});
@@ -1667,9 +1669,9 @@ function renderOld(s){
  MK.forEach((m,k)=>m.style.transitionDelay=Math.min(k*3,400)+"ms");
  if(s===0||s===2){
   const vals=s===0?[6.44,3.91,3.27]:[2.16,2.49,2.08];
-  vals.forEach((v,i)=>{const b=bar(v,7,i);MK[i].__t={...b,o:1,bg:s===0?C.reg:C.err,r:"0"};HOV.push({x0:XS[i]-13,x1:XS[i]+13,y0:14,y1:94,hl:s===2?[i,3+i]:[i],tip:s===2?(L()==="en"?`<b>${t.ch[i]}</b><br>After correction ${fmt(v)}, regression ${fmt([6.44,3.91,3.27][i])} per ad dollar`:`<b>${t.ch[i]}</b><br>Sau hiệu chỉnh ${fmt(v)}, hồi quy ${fmt([6.44,3.91,3.27][i])} cho mỗi USD quảng cáo`):(L()==="en"?`<b>${t.ch[i]}</b><br>${fmt(v)} net sales per ad dollar, by regression`:`<b>${t.ch[i]}</b><br>${fmt(v)} doanh thu thuần cho mỗi USD, theo hồi quy`)});if(s===2)lab(i,fmt(v),XS[i],b.t+2,"v",C.onerr);else lab(i,fmt(v),XS[i],b.t-7,"v");lab(3+i,t.ch[i],XS[i],BASE+2.5,"")});
+  vals.forEach((v,i)=>{const b=bar(v,7,i);MK[i].__t={...b,o:1,bg:s===0?C.reg:C.err,r:"0"};HOV.push({x0:XS[i]-13,x1:XS[i]+13,y0:14,y1:94,hl:s===2?[i,3+i]:[i],tip:s===2?(L()==="en"?`<b>${t.ch[i]}</b><br>After correction ${fmt(v)}, regression ${fmt([6.44,3.91,3.27][i])} per ad dollar`:`<b>${t.ch[i]}</b><br>Sau hiệu chỉnh ${fmt(v)}, hồi quy ${fmt([6.44,3.91,3.27][i])} cho mỗi USD quảng cáo`):(L()==="en"?`<b>${t.ch[i]}</b><br>${fmt(v)} net sales per ad dollar, by regression`:`<b>${t.ch[i]}</b><br>${fmt(v)} doanh thu thuần cho mỗi USD, theo hồi quy`)});if(s===2)lab(i,plot.clientWidth<520?fmt(v).replace(" USD",""):fmt(v),XS[i],b.t+2,"v",C.onerr);else lab(i,fmt(v),XS[i],b.t-7,"v");lab(3+i,plot.clientWidth<340?t.ch[i].replace("Google ",""):t.ch[i],XS[i],BASE+2.5,"")});
   if(s===2){[6.44,3.91,3.27].forEach((v,i)=>{const b=bar(v,7,i);MK[3+i].__t={...b,o:1,bg:C.none,bc:C.n4,bs:"dashed",r:"0"};if(plot.clientWidth>=520)lab(6+i,t.unpaid[i],XS[i],BASE+7.5,"cap")});
-   rule.style.top=(BASE-2.5/7*H)+"%";rule.style.opacity=1;lab(9,t.be,6,BASE-2.5/7*H-5,"cap l err");lab(10,L()==="en"?"Dashed outline: regression estimate":"Khung nét đứt: con số theo hồi quy",6,8,"cap l");
+   rule.style.top=(BASE-2.5/7*H)+"%";rule.style.opacity=1;lab(9,'<i class="dsh"></i>'+t.be,6,8+hp(20),"cap l err");lab(10,L()==="en"?"Dashed outline: regression estimate":"Khung nét đứt: con số theo hồi quy",6,8,"cap l");
    hideFrom(6,{l:50,t:BASE})}
   else hideFrom(3,{l:XS[0],t:BASE});
  }
@@ -1681,7 +1683,7 @@ function renderOld(s){
    HOV.push({x0:X(e[0])-2.6,x1:X(e[0])+2.6,y0:20,y1:90,hl:[k,16+k],tip:`<b>${wk}</b><br>${sg(e[1])} · ${L()==="en"?"95%":"khoảng 95%"}: ${sg(e[2])} ${L()==="en"?"to":"đến"} ${sg(e[3])}`})});
   MK[32].__t={l:12,t:Y(0),w:76,h:.25,o:1,bg:C.n4,r:"0"};
   MK[33].__t={l:12,t:Y(-0.2),w:76,h:.2,o:1,bg:C.n1,r:"0"};
-  MK[34].__t={l:X(-0.5)-.1,t:25,w:.2,h:58,o:1,bg:C.n6,r:"0"};
+  const vt=Math.max(25,15.5+hp(38));MK[34].__t={l:X(-0.5)-.1,t:vt,w:.2,h:83-vt,o:1,bg:C.n6,r:"0"};
   hideFrom(35,{l:50,t:Y(0)});
   line(0,ES.map(e=>[X(e[0]),Y(e[1])]));
   lab(0,t.es[0],12,5,"big l",C.ok2);lab(1,t.es[1]+"<br>"+t.es[2],12,15.5,"l");
@@ -1699,7 +1701,7 @@ function renderOld(s){
   hideFrom(n+3,{l:50,t:B});
   line(1,pts);
   lab(0,t.s3,10,6,"big l");lab(1,t.s3b,10,17.5,"l");
-  lab(2,"80%",89,B-.8*H-1.8,"cap l");lab(3,"100%",89,B-H-1.8,"cap l");lab(4,t.cum,86,B-H-8,"cap l");LB[4].style.transform="translate(-100%,0)";
+  lab(2,"80%",89,B-.8*H-1.8,"cap l");lab(3,"100%",89,B-H-1.8,"cap l");lab(4,t.cum,86,B-H-(plot.clientHeight<280?hp(17):8),"cap l");LB[4].style.transform="translate(-100%,0)";
   lab(5,"● "+t.lg[0],10,80,"l",C.ok2);lab(6,"● "+t.lg[1],10,86,"l",C.okMid);lab(7,t.lg[2],10,92,"l",C.n6);
  }
  if(s===4){
@@ -1722,7 +1724,7 @@ function renderOld(s){
    MK[i].__t={l:XS4[i]-dw/2,t:Yp(r[1])-dw*2/3,w:dw,h:dw*4/3,o:1,bg:on?C.ok2:C.n6,r:"50%"};
    MK[4+i].__t={l:XS4[i]-5.5,t:B-h,w:11,h,o:1,bg:on?C.ok:C.n3,r:"0"};
    lab(i,Math.round(r[1])+"%",XS4[i],Yp(r[1])-8,"v",on?C.ok2:"");
-   lab(4+i,usd(Math.round(r[2]/1000)*1000),XS4[i],B-h-4.6,"",on?C.ok2:"");
+   lab(4+i,usd(Math.round(r[2]/1000)*1000),XS4[i],B-h-Math.max(4.6,hp(18.5)),"",on?C.ok2:"");
    lab(8+i,t.wk[i],XS4[i],B+2.2,"",on?"var(--ink)":"");
    HOV.push({x0:XS4[i]-9,x1:XS4[i]+9,y0:12,y1:92,hl:[i,4+i],tip:`<b>${t.wk[i]}</b><br>${(L()==="en"?r[1].toFixed(1):r[1].toFixed(1).replace(".",","))}% ${L()==="en"?"chance to see the effect":"khả năng thấy hiệu quả"}<br>${L()==="en"?"Sales expected to be lost":"Doanh thu dự kiến mất"}: ${usd(r[2])}`})});
   MK[8].__t={l:8,t:B,w:84,h:.25,o:1,bg:C.n4,r:"0"};
@@ -1740,11 +1742,11 @@ function render(k){
   $("scStep").textContent="01 / 07";$("scCap").textContent=t.cap[0];
   hideFrom(0,{l:50,t:60});apply();
   const X=v=>12+(v+0.1)/6.4*80,Y=v=>86-(v-1.8)/5.9*54;
-  lab(0,t.sc[0],12,4,"big l");lab(1,t.sc[1],12,14.5,"l");
+  const ny=Math.max(14.5,4+hp(29));lab(0,t.sc[0],12,4,"big l");lab(1,t.sc[1],12,ny,"l");
   [[2,t.sc[4]],[4,t.sc[5]],[6,t.sc[6]]].forEach((a,i)=>lab(2+i,a[1],X(a[0]),88,"cap"));
   [[4,t.sc[7]],[6,t.sc[8]]].forEach((a,i)=>{lab(5+i,a[1],2,Y(a[0])-1.6,"cap l")});
   lab(7,t.sc[2],92,93.5,"cap");LB[7].style.transform="translate(-100%,0)";
-  lab(8,t.sc[3],12,26,"cap l");
+  lab(8,t.sc[3],12,Math.max(26,ny+hp(32)),"cap l");
   pGo(0);return}
  renderOld(k-1);
  if(k===1&&prev===0&&!RM.matches){[0,1,2].forEach(j=>MK[j].style.transitionDelay="900ms");[0,1,2,3,4,5].forEach(j=>{const d=LB[j];d.style.opacity=0;setTimeout(()=>{if(pState===1)d.style.opacity=1},1050)})}
@@ -1967,7 +1969,8 @@ function chart(cols,vals,isNum,pref){
   return;
  }
  const mx=Math.max(0,...ys),mn=Math.min(0,...ys),span=(mx-mn)||1,z=(-mn)/span*100;
- el.innerHTML=head+vals.map((r,i)=>{const v=ys[i],w=Math.abs(v)/span*100,l=v>=0?z:z-w;return `<div class="cb"><span title="${esc(r[lab])}">${esc(r[lab])}</span><div class="tr"><i class="${v<0?"n":""}" style="left:${l}%;width:${w}%"></i><em style="left:${v>=0?Math.min(l+w+1,80):Math.max(l-1,0)}%;${v<0?"transform:translateX(-100%)":""}">${fmtCell(r[ci])}</em></div></div>`}).join("");
+ const vw=Math.max(...vals.map(r=>r[ci]===null?4:fmtCell(r[ci]).length)); /* longest value, in characters */
+ el.innerHTML=head+`<div style="--vw:${vw}">`+vals.map((r,i)=>{const v=ys[i],w=Math.abs(v)/span*100,l=v>=0?z:z-w;return `<div class="cb"><span title="${esc(r[lab])}">${esc(r[lab])}</span><div class="tr"><i class="${v<0?"n":""}" style="left:${l}%;width:${w}%"></i><em style="left:${v>=0?l+w:z}%">${fmtCell(r[ci])}</em></div></div>`}).join("")+"</div>";
 }
 if($("sqEd")){
  $("sqEd").value=Q[0].s;sqQ();requestAnimationFrame(fit);$("sqEd").addEventListener("input",fit);
@@ -2000,8 +2003,15 @@ document.querySelectorAll(".thm button").forEach(b=>b.addEventListener("click",(
 if(MQ.addEventListener)MQ.addEventListener("change",e=>{if(!saved())setTheme(e.matches?"light":"dark",null)});
 document.addEventListener("vv-lang",labels);
 paint();labels();
-const tb=document.querySelector(".tbar"),hero=document.getElementById("hero");
-if(tb&&hero)new IntersectionObserver(es=>{const out=!es[0].isIntersecting;tb.classList.toggle("on",out);tb.inert=!out},{threshold:0}).observe(hero);
+const tb=document.querySelector(".tbar"),hero=document.getElementById("hero"),story=document.getElementById("story");
+if(tb&&hero){
+ /* on narrow screens the story chart sticks to the top, so the bar steps aside there */
+ const NAR=matchMedia("(max-width:900px)");let out=false,atStory=false;
+ const upd=()=>{const on=out&&!(atStory&&NAR.matches);tb.classList.toggle("on",on);tb.inert=!on};
+ new IntersectionObserver(es=>{out=!es[es.length-1].isIntersecting;upd()},{threshold:0}).observe(hero);
+ if(story)new IntersectionObserver(es=>{atStory=es[es.length-1].isIntersecting;upd()},{rootMargin:"-40px 0px -85% 0px"}).observe(story);
+ if(NAR.addEventListener)NAR.addEventListener("change",upd);
+}
 }
 </script>
 </body>
