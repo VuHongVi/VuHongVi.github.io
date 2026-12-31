@@ -1,0 +1,234 @@
+# Toàn bộ chữ tiếng Việt của trang. Sửa ở đây rồi chạy: python src/build.py
+# Sửa một câu thì sửa cả câu tương ứng trong en.toml.
+
+[meta]
+title = "Vũ Hồng Vị · Data Analyst ở Hà Nội · SQL, Power BI, Python"
+desc = "Data Analyst mảng marketing và bán hàng ở Hà Nội. Tôi tìm xem lead và đơn hụt ở khâu nào, đề xuất cách sửa, rồi dựng dashboard để đội theo dõi. SQL, Power BI, Superset, Python."
+locale = "vi_VN"
+
+[ui]
+skip = "Bỏ qua phần đầu trang"
+menu = "Mục lục"
+nav_label = "Các phần của trang"
+exp = "Kinh nghiệm"
+projects = "Dự án"
+how = "Cách làm"
+contact = "Liên hệ"
+cv = "Tải CV"
+other_lang = "English"
+other_lang_code = "en"
+theme = "Đổi chế độ sáng hoặc tối"
+new_tab = "mở tab mới"
+prev = "Ảnh trước"
+next = "Ảnh sau"
+slides = "Ảnh báo cáo"
+copy = "Sao chép email"
+copied = "Đã sao chép"
+copy_fail = "Đã chọn sẵn, bấm Ctrl+C"
+github = "Mã nguồn trên GitHub"
+q = "Câu hỏi"
+a = "Trả lời"
+data = "Dữ liệu"
+limit = "Giới hạn"
+foot = "Số của dự án lấy từ bộ dữ liệu công khai, nguồn ghi trong từng repo. Dashboard mẫu dùng dữ liệu minh họa. Số ở công ty chỉ là tỷ lệ hoặc mức thay đổi."
+pdf = "Báo cáo Power BI (PDF)"
+
+[hero]
+eyebrow = "Data Analyst mảng marketing và bán hàng · Hà Nội"
+pitch = "Tôi phân tích dữ liệu marketing và bán hàng: tìm xem lead và đơn hụt ở khâu nào, đề xuất cách sửa, rồi dựng dashboard để đội theo dõi hằng ngày."
+tools_label = "Công cụ"
+tools = "SQL (Athena, SQL Server, BigQuery), Power BI (DAX), Superset, Python, Excel"
+cta_cv = "Tải CV (PDF)"
+cta_work = "Xem việc tôi làm"
+nums = [
+  ["29%", "chi phí mỗi lead giảm, sau khi các đề xuất của tôi được áp dụng"],
+  ["12", "dashboard Superset tôi dựng, đang chạy"],
+  ["1 ngày còn 2 giờ", "thời gian làm một kỳ báo cáo"],
+]
+slides = [
+  ["decision", "#project", "Ngân sách quảng cáo cho 90 cửa hàng", "Trang Quyết định của báo cáo Power BI về ngân sách quảng cáo: số tiền nên chuyển, lợi ích dự kiến và khoảng tin cậy 95%."],
+  ["ga4", "#ga4", "Doanh thu mùa lễ của cửa hàng Google", "Trang Tổng quan của báo cáo Power BI trên dữ liệu GA4: doanh thu, đơn hàng và tỷ lệ chuyển đổi."],
+  ["clv", "#stock", "Tồn kho của một nhà bán sỉ", "Trang Quyết định của báo cáo Power BI về tồn kho: chi phí của ba quy tắc đặt hàng."],
+]
+slide_note = "Báo cáo Power BI từ dự án cá nhân, dữ liệu công khai"
+
+[exp]
+title = "Kinh nghiệm"
+role = "Data Analyst"
+org = "Minh Trí Thành Academy"
+when = "12/2025 đến nay"
+field = "Giáo dục và đào tạo, Hà Nội"
+portrait = "Ảnh chân dung Vũ Hồng Vị"
+bio = "Tôi phụ trách dữ liệu marketing và bán hàng, báo cáo cho CDO và Phó Tổng Giám đốc. Việc của tôi bắt đầu từ câu hỏi của từng phòng, qua phần lấy và đối soát dữ liệu, tới dashboard và đề xuất."
+results = [
+  ["−29%", "chi phí mỗi lead, sau khi các đề xuất của tôi được áp dụng: chấm điểm lead nóng, ấm, lạnh; chuyển từ Lead Form sang Messenger và landing page; có tư vấn trực giờ cao điểm."],
+  ["+1,3 điểm", "tỷ lệ chốt, tức tăng khoảng 50%, sau khi công ty phân loại lead theo cách tôi đề xuất và có tổng đài gọi. So 7 chiến dịch trước với 3 chiến dịch sau. Nguồn lead cũng đổi nên tôi chưa kết luận nguyên nhân."],
+  ["1 ngày còn 2 giờ", "để làm một kỳ báo cáo, nhờ thay việc gộp Excel thủ công bằng Power Query và SQL, nạp dữ liệu tăng dần bằng Python và n8n."],
+  ["99%", "đơn hàng khớp được với lead. Tôi gộp lead, đơn, cuộc gọi và hoạt động học viên từ ERP, CRM, data lake (Athena) và Excel vào một mô hình."],
+  ["12", "dashboard Superset đang chạy, cùng một dashboard Power BI cho lãnh đạo (4 bảng fact, khoảng 400 measure DAX) theo dõi mục tiêu tới từng nhân viên."],
+  ["1 định nghĩa", "cho mỗi KPI, thống nhất với Marketing, Sales và Kế toán. Tôi viết yêu cầu dashboard ERP và hướng dẫn sử dụng cho từng phòng."],
+]
+
+[cases]
+title = "Bốn việc tôi đã làm"
+note = "Bấm vào từng việc để xem bằng chứng, đề xuất và kết quả. Số là tỷ lệ hoặc mức thay đổi, không có số tuyệt đối của công ty."
+do = "Đề xuất"
+result = "Kết quả"
+
+[[cases.list]]
+q = "Vì sao khách mới nói chuyện ngắn hẳn đi?"
+find = "Lời chào ghi âm có khả năng chiếm khoảng một nửa mức giảm."
+num = "+7,2 điểm"
+num_note = "5 ngày đầu sau khi sửa"
+chart = "phase"
+cap = "Khách mới nói quá 30 giây ở lần gọi đầu"
+how = "Để tìm nguyên nhân, tôi xét mọi cuộc bắt máy, không chỉ khách mới. Tỷ lệ chung giảm <b>19,4 điểm</b>. Gọi nhiều khách lạ hơn (từ 54% lên 80% số cuộc) giải thích khoảng 5,7 điểm. Khách lạ nghe lời chào giảm 17,5 điểm, còn khách quen không nghe cũng giảm 6,1 điểm. Lời chào vì vậy ứng với khoảng <b>40–60%</b> mức giảm chung, tùy có trừ phần khách nào cũng giảm hay không."
+do = "Rút lời chào còn 3–4 giây, kèm A/B test 3 tuần."
+result = "Công ty rút lời chào còn một nửa. 5 ngày đầu tăng lại 7,2 điểm."
+state = "So trước và sau, chưa qua A/B test. Cần ít nhất 4 tuần để kết luận."
+
+[[cases.list]]
+q = "Tiền quảng cáo gần như giữ nguyên, sao đơn lại giảm?"
+find = "Đơn hụt ở đầu vào: lead ít hơn và đắt hơn."
+num = "−49%"
+num_note = "tổng lead, 2026 so với 2025"
+chart = "slope"
+cap = "2025 (từ tháng 3) = 100, so với 2026 (đến tháng 10)"
+how = "Tiền quảng cáo chỉ giảm 4% nhưng lead mới giảm 41%, nên mỗi lead mới đắt hơn 62%. Tổng lead gồm cả lead đã có từ trước. Tỷ lệ mua không giảm, nên khâu chốt không phải nguyên nhân. Đây là trung bình cả kỳ của mọi chiến dịch, khác với mức −29% và +1,3 điểm ở trên: hai số đó so trước và sau khi áp dụng đề xuất."
+do = "Đặt ngưỡng chi phí mỗi đơn để rà soát từ tuần đầu. Tăng YouTube lên 25% lead, vì lead YouTube mua 3,4% còn Facebook 2,1%."
+result = "Ngưỡng chi phí mỗi đơn đã thành cảnh báo trong dashboard."
+state = "Làm cùng đồng nghiệp. Chưa đo tác động."
+
+[[cases.list]]
+q = "Lead ngày càng đắt, sao khách vẫn phải chờ?"
+find = "Phần lớn lead về ngoài giờ, và chỗ chậm là khâu gọi."
+num = "62%"
+num_note = "lead về ngoài giờ làm việc"
+chart = "chain"
+cap = "Ba bằng chứng nối nhau"
+how = ""
+do = "Có ca trực tối, tin nhắn tự động ngoài giờ, và gọi lead đêm ngay đầu giờ sáng."
+result = "Lãnh đạo chốt cơ chế nhắc khi lead chờ quá 15 phút."
+state = "Chưa có số đo trước và sau."
+
+[[cases.list]]
+q = "Bốn fanpage mới sắp chạy quảng cáo. Dồn tiền thử vào khách nào?"
+find = "Hạng A và B chỉ là 22% lead nhưng chiếm 43% người mua."
+num = "43%"
+num_note = "người mua, từ 22% lead"
+chart = "share"
+cap = "Nhóm kiểm, không dùng khi dựng thang điểm"
+how = "Điểm bất ngờ: ở khách mới, hạng B mua gần bằng hạng A (<b>6,2%</b> và <b>6,8%</b>)."
+do = "Thang điểm A–D từ thông tin lúc đăng ký. Ngân sách thử nghiêng về hạng B."
+result = "Hạng A mua gấp khoảng 4,5 lần hạng D (9,4% và 2,1%)."
+state = "Kiểm trên dữ liệu cũ. Chưa có số từ page mới."
+
+[charts]
+phase = ["Chưa có lời chào", "Có lời chào", "Lời chào ngắn"]
+points = "điểm"
+slope = ["Chi phí mỗi lead mới <b>+62%</b>", "Tỷ lệ mua <b>2,5% lên 3,0%</b>", "Tổng lead <b>−49%</b>"]
+chain = ["lead về ngoài giờ làm việc, riêng 19h–23h là 26%", "lượt đăng ký lại diễn ra trong vòng 1 giờ: khách đang chờ", "lead được chia cho nhân viên trong 10 giây: chỗ chậm là lúc gọi"]
+share = ["Lead", "Người mua"]
+
+[before]
+title = "Trước đó"
+role = "English Data Processor"
+org = "Cennos Asia"
+when = "3/2025 đến 11/2025"
+text = "Chuẩn hóa trường, xóa trùng và đối chiếu dữ liệu sản phẩm thương mại điện tử với nguồn, trên Excel và CMS nội bộ."
+
+[dash]
+title = "Một dashboard mẫu"
+lede = "Dashboard ở công ty có số thật nên tôi không đăng. Bản này theo dõi cùng loại chỉ số, bằng dữ liệu minh họa. Tôi xếp theo thứ tự người xem cần: có gì bất thường, ở kênh nào, rồi mới tới chi tiết."
+tag = "Dữ liệu minh họa"
+nojs = "Cần bật JavaScript để dùng bộ lọc của dashboard mẫu."
+
+[project]
+kicker = "Dự án cá nhân, dữ liệu công khai"
+title = "Cùng một ngân sách quảng cáo, chia lại thế nào để bán được nhiều hơn?"
+lede = "Đặt mình vào vai người phân tích của một agency chạy quảng cáo cho 90 cửa hàng online. Tổng tiền giữ nguyên. Nên chuyển bao nhiêu giữa Google Search, Google Shopping và Meta, ở cửa hàng nào?"
+facts = [
+  ["Dữ liệu", "90 cửa hàng ẩn danh, 8/2019 đến 6/2024. Anderson (2024), figshare, CC BY 4.0"],
+  ["Công cụ", "SQL và dbt trên DuckDB, Python, Power BI, GitHub Actions"],
+  ["Cách làm", "Có dùng AI để viết mã, <a href=\"#ai\">xem ghi chú</a>"],
+]
+s2_t = "Chia lại 3,2% ngân sách, có thể thêm 46.300 USD mỗi tuần"
+s2 = "<p>Hồi quy thường đánh giá quảng cáo cao hơn thực tế, vì ngân sách hay tăng đúng lúc nhu cầu tăng. Tôi đo lại bằng <strong>188 lần một cửa hàng cắt ít nhất 80% tiền của một kênh, hoặc bật lại kênh đó</strong>, rồi chia lại tiền ở 73 cửa hàng. Tổng chi giữ nguyên, doanh thu thuần dự kiến tăng 0,4%.</p><p><strong>Con số này chưa chắc chắn.</strong> Tôi thử bảy cách định nghĩa “tắt kênh”: cách nào cũng cho kết quả dương, nhưng bốn cách có khoảng tin cậy bao gồm cả số 0. Bước tiếp theo là tắt thử Meta ở một nơi trong 4 tuần.</p>"
+c2_h = "Con số chắc tới đâu?"
+c2_p = "<p>Mỗi dòng là một cách định nghĩa “tắt kênh”. Hướng thì giống nhau, độ lớn thì chưa rõ. Tôi dùng mức 80% trong kế hoạch, và ghi đủ bảy mức để người đọc tự đánh giá.</p>"
+c2_t = "Doanh thu thuần thêm mỗi tuần, theo bảy mức cắt được tính là “tắt kênh”"
+c2_rows = ["Cắt từ 60%", "Cắt từ 70%", "Cắt từ 75%", "Cắt từ 80%", "Cắt từ 85%", "Cắt từ 90%", "Cắt từ 95%"]
+c2_sub = ["482 lần", "294 lần", "237 lần", "188 lần, dùng trong kế hoạch", "151 lần", "111 lần", "95 lần"]
+c2_n = "Nghìn USD. Thanh ngang: 95% trong 500 phiên bản của mô hình nằm trong khoảng này."
+s3_t = "Sao không cắt bớt chi?"
+s3 = "<p>Theo chính mô hình này, cắt 20% ở những chỗ chưa hòa vốn còn lãi hơn. Nhưng con số đó dựa vào hiệu quả tuyệt đối của từng kênh và biên lãi giả định 40%, hai thứ tôi chưa chắc. Mô hình cũng không thấy được khách quay lại sau 8 tuần.</p><p>Chia lại chỉ cần biết kênh nào hơn kênh nào, nên làm trước. Cắt hay không thì chờ thử nghiệm tắt Meta.</p>"
+c3_t = "Lợi nhuận gộp thêm mỗi tuần"
+c3_rows = ["Chia lại, giữ tổng ngân sách", "Cắt 20% ở chỗ chưa hòa vốn", "Giảm Meta 20% ở mọi cửa hàng"]
+c3_sub = ["kế hoạch này", "chi ít hơn 157.500 USD mỗi tuần", "chi ít hơn 129.300 USD mỗi tuần"]
+c3_n = "Nghìn USD, biên lãi gộp 40%. Thanh ngang: khoảng tin cậy 95%."
+fig = "Trang Quyết định trong báo cáo Power BI. Đổi bộ lọc thì khoảng tin cậy 95% được tính lại ngay trong DAX."
+more = "Xem bản đầy đủ: bảy bước, mô phỏng, SQL"
+more_note = "Vì sao không cắt bớt chi, kéo thử ngân sách, hỏi dữ liệu bằng SQL, và xem vì sao tôi chọn từng cách làm."
+
+[side]
+title = "Hai dự án khác"
+[[side.list]]
+id = "ga4"
+repo = "ga4-ecommerce-analytics"
+pdf = "https://github.com/VuHongVi/ga4-ecommerce-analytics/raw/main/reports/GA4Shop_PowerBI_report.pdf"
+img = "ga4"
+alt = "Trang Tổng quan của báo cáo Power BI trên dữ liệu GA4"
+title = "Doanh thu mùa lễ tăng gấp đôi nhờ đâu?"
+tags = "BigQuery SQL, Python, Power BI (10 trang)"
+a = "Doanh thu mỗi ngày tăng 103%: 53% nhờ tỷ lệ chuyển đổi, 44% nhờ lượt truy cập. Tôi đề xuất nhắc khách bỏ giỏ trong 24 giờ, và chỉ quảng cáo lại cho 20% người dùng có điểm cao nhất. Nhóm đó chứa 89% người sắp mua, còn một quy tắc viết tay tìm được 77% (chênh 12 điểm, khoảng tin cậy 8 đến 17). Nếu chỉ liên hệ 10% thì quy tắc viết tay tốt ngang mô hình."
+data = "Google Merchandise Store, 11/2020 đến 1/2021: 270.154 người dùng, 5.357 đơn. Google đã làm mờ dữ liệu."
+limit = "Doanh thu ngừng ghi từ 26/1/2021 và 26% phiên không có nguồn, nên phần kênh chỉ dùng để tham khảo."
+[[side.list]]
+id = "stock"
+repo = "clv-driven-inventory"
+pdf = "/files/inventory-report.pdf"
+img = "clv"
+alt = "Trang Quyết định của báo cáo Power BI về tồn kho"
+title = "Nhà bán sỉ nên giữ bao nhiêu hàng?"
+tags = "SQL và dbt, Python, Power BI (6 trang)"
+a = "Đổi quy tắc đặt hàng ở hai chỗ: đặt theo mùa vụ năm trước, và hẹn ngày giao cho đơn sỉ lớn. Chi phí giảm khoảng 123.000 bảng mỗi năm (28%) nếu mọi khách sỉ chịu chờ, 55.000 bảng nếu một nửa chịu chờ. Mười khách chiếm 65% đơn sỉ lớn, nên hỏi họ trước."
+data = "Nhà bán quà tặng ở Anh, 5.100 sản phẩm, đơn hàng 12/2009 đến 12/2011."
+limit = "Giả định biên lãi 40%, chi phí giữ hàng 25% mỗi năm, hàng về sau 4 tuần. Đơn sỉ thật ra bán rẻ hơn giá trung bình 17%; tính theo giá đó thì còn 92.000 và 53.000 bảng. Đây là phép chạy lại đơn cũ, chưa phải kết quả thật."
+
+[ab]
+text = "Tôi cũng phân tích một A/B test thật trên 90.189 người chơi: dời cổng chờ từ màn 30 sang màn 40 làm tỷ lệ quay lại sau 7 ngày giảm 0,82 điểm, nên giữ ở màn 30."
+link = "Xem A/B test"
+rest = "Các dự án còn lại trên GitHub"
+
+[how]
+title = "Cách tôi làm việc"
+steps = [
+  ["Chốt câu hỏi", "Ai sẽ quyết định gì, và mỗi chỉ số được định nghĩa ra sao."],
+  ["Soát dữ liệu", "Tìm đơn trùng, ô trống, sai đơn vị và lỗi tracking trước khi tính."],
+  ["Phân tích", "So với một mốc rõ ràng, ghi kèm mức chắc chắn."],
+  ["Kiểm số", "Tính số chính theo hai cách rồi đối chiếu."],
+  ["Đề xuất", "Nói nên làm gì, và điều gì sẽ khiến tôi đổi ý."],
+]
+skills_t = "Kỹ năng và chỗ đã dùng"
+skills = [
+  ["SQL", "Truy vấn data lake bằng Athena ở công ty. BigQuery và dbt trong dự án cá nhân.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/dbt/models", "Xem model dbt"],
+  ["Power BI", "Model lãnh đạo có 4 bảng fact, khoảng 400 measure. Hai báo cáo cá nhân lưu dạng văn bản (PBIP) nên đọc được từng measure.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/powerbi", "Xem file PBIP"],
+  ["Superset", "12 dashboard đang chạy ở công ty.", "", ""],
+  ["Python", "Nạp dữ liệu qua API, đối soát, mô hình và kiểm thử tự động.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/src", "Xem mã Python"],
+  ["Thống kê", "Khoảng tin cậy, A/B test, tính trước độ nhạy của thử nghiệm.", "https://github.com/VuHongVi/cookie-cats-ab-test", "Xem A/B test"],
+  ["Excel", "File đối soát, Power Query, macro VBA.", "", ""],
+]
+ai_t = "Tôi dùng AI thế nào"
+ai = "Tôi dùng AI để viết mã, viết kiểm thử và soạn câu chữ, kể cả ở hai dự án lớn nhất trên trang này. Câu hỏi, định nghĩa chỉ số và kết luận thì tôi chịu trách nhiệm. Mọi con số của hai dự án đó đều chạy lại được từ dữ liệu gốc."
+
+[edu]
+title = "Học vấn"
+rows = [
+  ["9/2026 đến 3/2028 (dự kiến)", "Trường Đại học Giao thông Vận tải", "Cử nhân Công nghệ thông tin, hệ liên thông"],
+  ["2023 đến 2025", "Cao đẳng FPT Polytechnic", "Xử lý dữ liệu, GPA 3,9/4,0"],
+  ["2017 đến 2022", "Đại học Kinh tế Quốc dân", "Công nghệ thông tin"],
+]
+
+[contact]
+title = "Liên hệ"
+text = "Bạn cần trao đổi về một câu hỏi dữ liệu, hoặc muốn hỏi thêm về các dự án? Viết cho tôi nhé."

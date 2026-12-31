@@ -1,0 +1,234 @@
+# All English text of the site. Edit here, then run: python src/build.py
+# When a sentence changes, change the matching one in vi.toml too.
+
+[meta]
+title = "Vu Hong Vi · Data Analyst in Hanoi · SQL, Power BI, Python"
+desc = "Data Analyst for marketing and sales in Hanoi. I find where leads and orders are lost, propose a fix, and build the dashboards teams check every day. SQL, Power BI, Superset, Python."
+locale = "en_US"
+
+[ui]
+skip = "Skip to content"
+menu = "Menu"
+nav_label = "Sections of this page"
+exp = "Experience"
+projects = "Projects"
+how = "How I work"
+contact = "Contact"
+cv = "Download CV"
+other_lang = "Tiếng Việt"
+other_lang_code = "vi"
+theme = "Switch between light and dark"
+new_tab = "opens in a new tab"
+prev = "Previous picture"
+next = "Next picture"
+slides = "Report pictures"
+copy = "Copy email"
+copied = "Copied"
+copy_fail = "Selected, press Ctrl+C"
+github = "Source on GitHub"
+q = "Question"
+a = "Answer"
+data = "Data"
+limit = "Limits"
+foot = "Project numbers come from public datasets; each repo names its source. The sample dashboard uses made-up data. Numbers from my job are rates or changes only."
+pdf = "Power BI report (PDF)"
+
+[hero]
+eyebrow = "Data Analyst for marketing and sales · Hanoi"
+pitch = "I analyse marketing and sales data: I find where leads and orders are lost, propose a fix, and build the dashboards teams check every day."
+tools_label = "Tools"
+tools = "SQL (Athena, SQL Server, BigQuery), Power BI (DAX), Superset, Python, Excel"
+cta_cv = "Download CV (PDF)"
+cta_work = "See my work"
+nums = [
+  ["29%", "lower cost per lead after my proposals were put in place"],
+  ["12", "Superset dashboards I built, all live"],
+  ["1 day to 2 hours", "to prepare one round of reports"],
+]
+slides = [
+  ["decision", "#project", "Ad budget for 90 shops", "Decision page of the Power BI report on ad budgets: how much money to move, the expected gain and its 95% interval."],
+  ["ga4", "#ga4", "Holiday sales of the Google store", "Overview page of the Power BI report on GA4 data: revenue, orders and conversion rate."],
+  ["clv", "#stock", "Stock of a wholesaler", "Decision page of the Power BI report on inventory: what three ordering rules cost."],
+]
+slide_note = "Power BI reports from personal projects, public data"
+
+[exp]
+title = "Experience"
+role = "Data Analyst"
+org = "Minh Tri Thanh Academy"
+when = "Dec 2025 to now"
+field = "Education and training, Hanoi"
+portrait = "Portrait of Vu Hong Vi"
+bio = "I own the marketing and sales data and report to the CDO and the Deputy CEO. My work starts with a question from a team, goes through collecting and reconciling the data, and ends with a dashboard and a proposal."
+results = [
+  ["−29%", "cost per lead after my proposals were put in place: hot, warm and cold lead scoring; Messenger and landing pages instead of Lead Forms; advisers on duty at peak hours."],
+  ["+1.3 points", "close rate, up about 50%, after the company graded leads the way I proposed and a call centre took over the calls. It compares 7 campaigns before with 3 after. Lead sources changed too, so I do not claim a cause."],
+  ["1 day to 2 hours", "to prepare one round of reports, by replacing manual Excel work with Power Query and SQL, and loading data incrementally with Python and n8n."],
+  ["99%", "of orders matched to a lead. I joined leads, orders, calls and learner activity from the ERP, the CRM, the data lake (Athena) and Excel in one model."],
+  ["12", "live Superset dashboards, plus a Power BI dashboard for leadership (4 fact tables, about 400 DAX measures) that tracks targets down to each staff member."],
+  ["1 definition", "for each KPI, agreed with Marketing, Sales and Accounting. I wrote the ERP dashboard requirements and a guide for each team."],
+]
+
+[cases]
+title = "Four problems I worked on"
+note = "Open a row for the evidence, the proposal and the result. Numbers are rates or changes, never the company's absolute figures."
+do = "Proposal"
+result = "Result"
+
+[[cases.list]]
+q = "Why did new customers start hanging up sooner?"
+find = "The recorded greeting likely explains about half of the drop."
+num = "+7.2 points"
+num_note = "first 5 days after the fix"
+chart = "phase"
+cap = "New customers who talk over 30 seconds on the first call"
+how = "To find the cause I took every answered call, not only new customers. The overall rate fell <b>19.4 points</b>. Calling more first-time contacts (from 54% to 80% of calls) explains about 5.7 of them. First-time contacts who heard the greeting fell 17.5 points, but returning customers who skipped it also fell 6.1. So the greeting accounts for roughly <b>40–60%</b> of the overall drop, depending on whether that shared part is taken out."
+do = "Cut the greeting to 3–4 seconds and run a 3-week A/B test."
+result = "The company cut the greeting by half. The first 5 days won back 7.2 points."
+state = "Before and after, no A/B test. It needs at least 4 weeks to conclude."
+
+[[cases.list]]
+q = "Ad spend held flat, so why did orders fall?"
+find = "Orders were lost upstream: fewer and more expensive leads."
+num = "−49%"
+num_note = "total leads, 2026 against 2025"
+chart = "slope"
+cap = "2025 (from March) = 100, against 2026 (to October)"
+how = "Ad spend fell only 4% but new leads fell 41%, so each new lead cost 62% more. Total leads also count people who were leads before. The purchase rate did not drop, so closing was not the cause. These are averages over the whole period and all campaigns. The −29% and +1.3 points above are a different comparison: before and after my proposals."
+do = "Set a cost-per-order threshold and review it from week one. Grow YouTube to 25% of leads, because YouTube leads buy at 3.4% and Facebook leads at 2.1%."
+result = "The cost-per-order threshold is now an alert in the dashboard."
+state = "Joint work. Impact not measured yet."
+
+[[cases.list]]
+q = "Leads cost more and more, so why do customers still wait?"
+find = "Most leads arrive after hours, and the delay is the call."
+num = "62%"
+num_note = "of leads arrive after hours"
+chart = "chain"
+cap = "Three pieces of evidence"
+how = ""
+do = "An evening shift, automatic after-hours messages, and overnight leads called first thing in the morning."
+result = "Leadership adopted a reminder when a lead waits over 15 minutes."
+state = "No before-and-after measure yet."
+
+[[cases.list]]
+q = "Four new pages are about to launch. Who gets the test budget?"
+find = "Grades A and B are only 22% of leads but 43% of buyers."
+num = "43%"
+num_note = "of buyers, from 22% of leads"
+chart = "share"
+cap = "Hold-out group, not used to build the score"
+how = "The surprise: among new customers, grade B buys almost as often as grade A (<b>6.2%</b> and <b>6.8%</b>)."
+do = "An A–D score from sign-up answers. The test budget leans towards grade B."
+result = "Grade A buys about 4.5 times as often as grade D (9.4% and 2.1%)."
+state = "Checked on past data. No results from the new pages yet."
+
+[charts]
+phase = ["No greeting", "Greeting on", "Short greeting"]
+points = "points"
+slope = ["Cost per new lead <b>+62%</b>", "Purchase rate <b>2.5% to 3.0%</b>", "Total leads <b>−49%</b>"]
+chain = ["of leads arrive outside working hours, 26% between 7 and 11 pm", "of repeat sign-ups come within an hour: people are waiting", "of leads reach a staff member within 10 seconds: the delay is the call"]
+share = ["Leads", "Buyers"]
+
+[before]
+title = "Before that"
+role = "English Data Processor"
+org = "Cennos Asia"
+when = "Mar 2025 to Nov 2025"
+text = "Standardised fields, removed duplicates and checked e-commerce product data against the source, in Excel and an internal CMS."
+
+[dash]
+title = "A sample dashboard"
+lede = "The dashboards at my job hold real numbers, so I do not show them. This one tracks the same kind of metrics with made-up data. It follows the order a reader needs: what is unusual, in which channel, then the detail."
+tag = "Made-up data"
+nojs = "Turn on JavaScript to use the filters of the sample dashboard."
+
+[project]
+kicker = "Personal project, public data"
+title = "Same ad budget: how should it be split to sell more?"
+lede = "Picture the analyst of an agency that runs ads for 90 online shops. The total budget stays the same. How much should move between Google Search, Google Shopping and Meta, and in which shops?"
+facts = [
+  ["Data", "90 anonymous shops, August 2019 to June 2024. Anderson (2024), figshare, CC BY 4.0"],
+  ["Tools", "SQL and dbt on DuckDB, Python, Power BI, GitHub Actions"],
+  ["Method", "AI helped write the code, <a href=\"#ai\">see the note</a>"],
+]
+s2_t = "Moving 3.2% of the budget could add $46,300 a week"
+s2 = "<p>A plain regression overstates the effect of ads, because budgets tend to rise when demand rises. I measured again on <strong>188 times a shop cut a channel by at least 80%, or brought it back</strong>, then split the money again in 73 shops. Total spend stays the same and net sales are expected to rise 0.4%.</p><p><strong>The figure is not certain.</strong> I tried seven definitions of “switched off”: all show a gain, but for four of them the interval includes zero. The next step is to switch Meta off in one place for 4 weeks.</p>"
+c2_h = "How sure is the figure?"
+c2_p = "<p>Each row is one definition of “switched off”. The direction is the same, the size is not settled. The plan uses 80%, and all seven are listed so you can judge for yourself.</p>"
+c2_t = "Extra net sales a week, under seven limits for “switched off”"
+c2_rows = ["Cut by 60% or more", "Cut by 70% or more", "Cut by 75% or more", "Cut by 80% or more", "Cut by 85% or more", "Cut by 90% or more", "Cut by 95% or more"]
+c2_sub = ["482 cases", "294 cases", "237 cases", "188 cases, used in the plan", "151 cases", "111 cases", "95 cases"]
+c2_n = "Thousand US dollars. Bar: 95% of the 500 versions of the model fall in this range."
+s3_t = "Why not simply spend less?"
+s3 = "<p>By this same model, cutting 20% wherever the next dollar does not pay for itself earns more. But that figure rests on the absolute effect of each channel and on an assumed 40% margin, and I am not sure of either. The model also cannot see customers who come back after 8 weeks.</p><p>A new split only needs to know which channel beats which, so it comes first. Whether to cut waits for the Meta test.</p>"
+c3_t = "Extra gross profit a week"
+c3_rows = ["New split, same total budget", "Cut 20% where it does not pay", "Meta down 20% in every shop"]
+c3_sub = ["this plan", "$157,500 less spend a week", "$129,300 less spend a week"]
+c3_n = "Thousand US dollars, 40% gross margin. Bar: 95% interval."
+fig = "The Decision page of the Power BI report. Change a filter and DAX recomputes the 95% interval."
+more = "See the full version: seven steps, simulator, SQL"
+more_note = "Why I do not simply cut spend. Move the budget yourself, query the data in SQL, and see why I chose each method."
+
+[side]
+title = "Two more projects"
+[[side.list]]
+id = "ga4"
+repo = "ga4-ecommerce-analytics"
+pdf = "https://github.com/VuHongVi/ga4-ecommerce-analytics/raw/main/reports/GA4Shop_PowerBI_report.pdf"
+img = "ga4"
+alt = "Overview page of the Power BI report on GA4 data"
+title = "What doubled holiday revenue?"
+tags = "BigQuery SQL, Python, Power BI (10 pages)"
+a = "Revenue per day rose 103%: 53% of that came from conversion, 44% from traffic. I propose a reminder within 24 hours of an abandoned cart, and remarketing only to the top 20% of users by score. That group holds 89% of upcoming buyers; a hand-written rule finds 77% (a gap of 12 points, 95% interval 8 to 17). At the top 10%, the rule does as well as the model."
+data = "Google Merchandise Store, Nov 2020 to Jan 2021: 270,154 users, 5,357 orders. Google has obfuscated the data."
+limit = "Revenue stops being recorded on 26 Jan 2021 and 26% of sessions have no source, so read the channel part as a guide only."
+[[side.list]]
+id = "stock"
+repo = "clv-driven-inventory"
+pdf = "/files/inventory-report.pdf"
+img = "clv"
+alt = "Decision page of the Power BI report on inventory"
+title = "How much stock should a wholesaler hold?"
+tags = "SQL and dbt, Python, Power BI (6 pages)"
+a = "Change the ordering rule in two places: follow last year's season, and give large bulk orders a delivery date. It costs about £123,000 less a year (28%) if every bulk customer agrees to wait, £55,000 if half do. Ten customers place 65% of the bulk orders, so ask them first."
+data = "UK gift wholesaler, 5,100 products, orders from Dec 2009 to Dec 2011."
+limit = "Assumes a 40% margin, a 25% yearly holding cost and a 4-week lead time. Bulk orders were invoiced 17% below the average price; at those prices the saving is £92,000 and £53,000. It replays past orders; it is not a measured result."
+
+[ab]
+text = "I also analysed a real A/B test on 90,189 players: moving the first gate from level 30 to level 40 lowers day-7 retention by 0.82 points, so it should stay at level 30."
+link = "See the A/B test"
+rest = "Other projects on GitHub"
+
+[how]
+title = "How I work"
+steps = [
+  ["Pin down the question", "Who decides what, and how each metric is defined."],
+  ["Inspect the data", "Look for duplicates, gaps, wrong units and broken tracking before computing anything."],
+  ["Analyse", "Compare with a clear baseline and say how sure it is."],
+  ["Check the numbers", "Compute the main figures two ways and reconcile them."],
+  ["Recommend", "Say what to do, and what would change my mind."],
+]
+skills_t = "Skills and where I used them"
+skills = [
+  ["SQL", "Data lake queries in Athena at work. BigQuery and dbt in personal projects.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/dbt/models", "See the dbt models"],
+  ["Power BI", "A leadership model with 4 fact tables and about 400 measures. Two personal reports are stored as text (PBIP), so every measure can be read.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/powerbi", "See the PBIP files"],
+  ["Superset", "12 live dashboards at work.", "", ""],
+  ["Python", "API loads, reconciliation, models and automated tests.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/src", "See the Python code"],
+  ["Statistics", "Confidence intervals, A/B tests, planning how small an effect a test can see.", "https://github.com/VuHongVi/cookie-cats-ab-test", "See the A/B test"],
+  ["Excel", "Reconciliation workbooks, Power Query, VBA macros.", "", ""],
+]
+ai_t = "How I use AI"
+ai = "I use AI to write code, tests and text, including in the two largest projects on this page. The questions, the metric definitions and the conclusions are my responsibility. Every number in those two projects can be reproduced from the raw data."
+
+[edu]
+title = "Education"
+rows = [
+  ["Sep 2026 to Mar 2028 (expected)", "University of Transport and Communications", "BSc Information Technology, articulation programme"],
+  ["2023 to 2025", "FPT Polytechnic College", "Data Processing, GPA 3.9/4.0"],
+  ["2017 to 2022", "National Economics University", "Information Technology"],
+]
+
+[contact]
+title = "Contact"
+text = "Have a data question to discuss, or want to know more about the projects? Write to me."

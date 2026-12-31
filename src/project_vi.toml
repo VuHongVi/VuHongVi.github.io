@@ -1,0 +1,153 @@
+# Chữ của trang chi tiết dự án ngân sách quảng cáo. Sửa cùng project_en.toml.
+
+[meta]
+title = "Chia lại ngân sách quảng cáo cho 90 cửa hàng · Vũ Hồng Vị"
+desc = "Dự án cá nhân trên dữ liệu công khai. Hồi quy đánh giá Google Search cao gần 3 lần. Tôi đo lại bằng 188 lần cắt kênh, rồi chia lại ngân sách theo từng cửa hàng. SQL, dbt, Python, Power BI."
+
+[nav]
+story = "Câu chuyện"
+sim = "Mô phỏng"
+why = "Cách chọn"
+sql = "SQL"
+report = "Báo cáo"
+
+[head]
+back = "Trang chính"
+kicker = "Dự án cá nhân, dữ liệu công khai"
+title = "Chia lại ngân sách quảng cáo cho 90 cửa hàng online"
+lede = "Trả lời ngắn: giữ nguyên tổng chi, chuyển 44.400 USD mỗi tuần giữa các kênh ở 73 cửa hàng. Doanh thu thuần dự kiến tăng 46.300 USD mỗi tuần (khoảng tin cậy 95%: 10.000 đến 95.800). Con số này còn nhạy với cách đo. Tôi đề xuất chạy trước ở 11 cửa hàng để phát hiện sớm nếu có hại, và làm một thử nghiệm riêng để có bằng chứng."
+facts = [
+  ["Người dùng", "Agency chạy quảng cáo cho 90 cửa hàng, cần duyệt ngân sách cho tuần tới"],
+  ["Dữ liệu", "90 cửa hàng ẩn danh, 8/2019 đến 6/2024. Ngân sách tính theo 52 tuần gần nhất của từng cửa hàng. Anderson (2024), figshare, CC BY 4.0"],
+  ["Công cụ", "SQL và dbt trên DuckDB, Python, Power BI, GitHub Actions"],
+  ["Cách làm", "Tôi làm một mình, có dùng AI để viết mã và kiểm thử"],
+]
+repo = "Mã nguồn trên GitHub"
+pdf = "Báo cáo Power BI (PDF)"
+
+[story]
+title = "Từ con số sai đến kế hoạch, qua bảy bước"
+note = "Biểu đồ đổi theo từng bước khi bạn cuộn."
+steps = [
+  ["Tháng nào chi nhiều cho quảng cáo, doanh thu cũng cao", "<p>Mỗi chấm là một tháng bán hàng của một cửa hàng. Câu hỏi của dự án: trong phần doanh thu đó, quảng cáo thật sự tạo ra bao nhiêu?</p>"],
+  ["Hồi quy nói 1 USD cho Google Search mang về 6,44 USD", "<p>Cách quen thuộc là hồi quy doanh thu theo chi phí quảng cáo. Kết quả cho mỗi USD tiếp theo: Search 6,44 USD doanh thu thuần, Shopping 3,91, Meta 3,27.</p><p>Con số này cao quá mức. Ngân sách thường tăng đúng lúc nhu cầu tăng, nên hồi quy ghi công cho quảng cáo cả những đơn đằng nào cũng có.</p>"],
+  ["Tôi tìm 188 lần một kênh bị cắt ít nhất 80%, hoặc được bật lại", "<p>Khi một kênh bị cắt gần hết và phần còn lại đổi không quá 1,5 lần, ta có thứ gần giống một thí nghiệm. 56 trong 188 lần là tắt hẳn.</p><p>Doanh thu giảm khoảng 17% rồi giữ ở mức đó. Mức thay đổi thật chỉ bằng <strong>33% đến 64%</strong> con số hồi quy dự đoán.</p><p>Đường trước khi cắt cũng không phẳng: tám tuần trước, doanh thu thấp hơn khoảng 11%, rồi về gần mức thường, và lại giảm 6% ở tuần sát trước khi cắt. Có thể cửa hàng cắt vì đang bán kém, nên tôi xem các con số này là mức cao nhất có thể.</p>"],
+  ["Đo lại xong, chưa kênh nào hòa vốn ở cửa hàng trung vị", "<p>Với biên lãi gộp 40%, 1 USD phải mang về 2,50 USD mới hòa vốn. Ở cửa hàng trung vị, Search còn 2,16, Shopping 2,49, Meta 2,08.</p><p>67% tiền Search, 41% tiền Shopping và 75% tiền Meta đang nằm ở mức chưa hòa vốn.</p>"],
+  ["Không có quy tắc chung, phải chia theo từng cửa hàng", "<p>Kế hoạch chuyển 44.400 USD mỗi tuần ở 73 trên 90 cửa hàng, mỗi kênh đổi tối đa 20%. <strong>11 cửa hàng mang 80% lợi ích</strong>, riêng một cửa hàng chiếm 31%.</p><p>Tính riêng từng cửa hàng thì chưa chắc: chỉ 1 trong 73 cửa hàng có khoảng tin cậy 95% nằm hẳn trên 0. Ở cửa hàng có mức tăng lớn nhất, khoảng này đi từ −16.900 đến 44.800 USD.</p>"],
+  ["Thêm khoảng 46.300 USD doanh thu thuần mỗi tuần", "<p>Tức là 0,4%, không chi thêm đồng nào. Khoảng tin cậy 95% là 10.000 đến 95.800 USD.</p><p>Kết quả nhạy với mức cắt được tính là “tắt kênh”. Tôi thử bảy mức, từ 60% đến 95%: mức nào cũng dương, từ 25.900 đến 58.300 USD. Nhưng khoảng tin cậy chỉ nằm hẳn trên 0 ở ba mức 80%, 85% và 90%.</p><p>Chạy trước ở 11 cửa hàng chỉ giúp thấy nếu doanh thu giảm mạnh. Mức tăng dự kiến 0,8% quá nhỏ so với dao động thường ngày, khoảng 10%.</p><p>Hai quy tắc chung thì kém hẳn. Chuyển tiền Meta sang Shopping làm giảm doanh thu ở 40 trên 59 cửa hàng.</p>"],
+  ["Bước tiếp theo là một thử nghiệm 4 tuần", "<p>Tắt Meta ở Mỹ cho một cửa hàng trong 4 tuần, chốt quy tắc quyết định trước khi bắt đầu. Chỉ 1% ngân sách bị dừng.</p><p>Nếu doanh thu thật sự giảm 30% như mô hình đoán, khả năng thấy được là 93%. Nếu chỉ giảm 17% thì còn 43%.</p><p>Kéo lên 8 tuần chỉ thêm 4 điểm, nhưng doanh thu có thể mất tăng thêm khoảng 217.000 USD.</p>"],
+]
+
+[sim]
+title = "Nếu đổi ngân sách ở mọi cửa hàng cùng lúc thì sao?"
+lede = "Kế hoạch ở trên chia theo từng cửa hàng. Ở đây bạn thử cách ngược lại: một mức đổi chung cho tất cả. Mô hình của dự án chạy ngay trong trình duyệt, tính lại 500 phiên bản mỗi lần bạn kéo."
+presets = [
+  ["Giảm Meta 20%", "0,0,-20"],
+  ["Giảm cả ba 10%", "-10,-10,-10"],
+  ["Tăng Search 20%", "20,0,0"],
+  ["Về 0", "0,0,0"],
+]
+margin = "Biên lãi gộp"
+profit = "Lợi nhuận gộp mỗi tuần"
+sales = "Doanh thu thuần mỗi tuần"
+spend = "Chi quảng cáo mỗi tuần"
+yours = "Mức đổi bạn chọn"
+plan = "Kế hoạch theo từng cửa hàng"
+plan_sub = "tổng chi không đổi"
+chart = "Lợi nhuận gộp thêm mỗi tuần, khoảng tin cậy 95%"
+shops = "89 cửa hàng, mỗi ô là một cửa hàng"
+helped = "lãi hơn"
+hurt = "lãi ít hơn"
+same = "không đổi"
+note = "Có 89 cửa hàng vì một cửa hàng chi quảng cáo dưới 1% doanh thu, quá ít để đo. Các con số khớp với trang Simulator trong báo cáo Power BI."
+loading = "Đang tải mô hình…"
+nojs = "Cần bật JavaScript để dùng mô phỏng."
+
+[why]
+title = "Vì sao tôi chọn cách này"
+cols = ["Tôi chọn", "Thay vì", "Lý do"]
+rows = [
+  ["Giải thích mức thay đổi so với 8 tuần trước", "Giải thích mức doanh thu", "Cửa hàng lớn vừa chi nhiều vừa bán nhiều. Dùng mức thay đổi thì quy mô không bị nhầm là hiệu quả quảng cáo."],
+  ["Mô hình riêng cho từng cửa hàng nhưng kéo về mức chung (partial pooling)", "Một mô hình chung, hoặc 90 mô hình rời", "Sai số trên 720 tuần chưa thấy là 18,0%, so với 18,3% của một mô hình chung và 24,7% của trung bình các tuần gần nhất. Chính xác hơn không nhiều, nhưng khác biệt giữa các cửa hàng lặp lại ở nửa dữ liệu còn lại."],
+  ["Hiệu chỉnh bằng 188 lần cắt hoặc bật lại kênh", "Tin hồi quy", "Trên thị trường giả lập có đáp án biết trước, hồi quy lệch 2,8 lần. Sau hiệu chỉnh còn 1,13 lần."],
+  ["Mỗi kênh đổi tối đa 20%", "Không giới hạn", "Hiệu quả được đo quanh mức ngân sách hiện tại. Đi xa hơn thì chỉ là phỏng đoán."],
+  ["Bỏ cửa hàng chi quảng cáo dưới 1% doanh thu", "Giữ tất cả", "Một cửa hàng chi 0,4% làm mô hình tính ra 109 USD cho mỗi USD quảng cáo. Bỏ ra thì kế hoạch giảm từ 50.500 xuống 46.300 USD mỗi tuần."],
+  ["Báo con số thấp hơn trong hai cách tính", "Báo con số của mô hình thứ hai", "Mô hình thứ hai cho +103.000 USD trên những quý chưa dùng để lập kế hoạch. Nó dùng chung hệ số hiệu chỉnh nên không độc lập hẳn, và 71% phần tăng đến từ một cửa hàng. Tôi chỉ dùng nó để hỏi “có lợi hay không”."],
+  ["Giữ tổng chi, chia lại trước", "Cắt 20% ở chỗ chưa hòa vốn", "Cắt có thể lãi hơn (63.700 so với 18.500 USD mỗi tuần), nhưng dựa vào hiệu quả tuyệt đối của kênh và biên lãi giả định. Chia lại chỉ cần biết kênh nào hơn kênh nào."],
+  ["Thử nghiệm theo quốc gia trong một cửa hàng", "A/B test theo người dùng", "Test theo người dùng do nền tảng quảng cáo đếm. Test theo quốc gia đọc từ đơn hàng của chính cửa hàng."],
+]
+
+[pipe]
+title = "Dữ liệu đi qua những đâu"
+lede = "Mỗi chặng có một lỗi khó mà tôi phải xử lý."
+rows = [
+  ["Nguồn", "File công khai 37 MB", "93 tài khoản nhưng 4 tài khoản là cùng một công ty. Giữ một, còn lại 90 cửa hàng."],
+  ["Nạp", "Python, DuckDB", "Ô chi phí trống phải có lý do trước khi thành số 0. Ô có click mà không có chi phí thì bị test chặn."],
+  ["Mô hình dữ liệu", "34 model dbt, 12 bảng fact, 7 dimension", "File lặp lại mỗi đơn ở dòng quốc gia. Cộng thẳng thì thừa 53% số đơn, nên tổng và quốc gia nằm ở hai bảng fact."],
+  ["Ước lượng", "Python, NumPy, SciPy", "Hồi quy quá lạc quan, nên có bước hiệu chỉnh và 500 phiên bản của mọi hiệu ứng."],
+  ["Bảng quyết định", "Kết quả quay lại dbt", "Một test tính lại khoảng tin cậy 95% bằng SQL, khớp với Python tới từng cent."],
+  ["Báo cáo", "Power BI, DAX, PBIP", "Khoảng tin cậy 95% không cộng được. DAX cộng theo từng phiên bản rồi mới đọc khoảng."],
+]
+checks = [
+  ["363", "test dbt, chạy lại mỗi lần đổi mã"],
+  ["{pytests}", "test Python, gồm so bộ tối ưu với SciPy"],
+  ["2,8 → 1,13", "độ lệch trên thị trường giả lập, trước và sau hiệu chỉnh"],
+]
+ci = "GitHub Actions chạy lại năm chặng đầu mỗi lần đổi mã, rồi so mọi con số với bản đã công bố."
+ci_link = "Xem các lần chạy"
+
+[sql]
+title = "Hỏi dữ liệu bằng SQL"
+lede = "SQLite chạy trong trình duyệt trên 8 bảng của dự án. Chọn một câu hỏi, hoặc sửa truy vấn rồi bấm Chạy (Ctrl + Enter)."
+samples = "Câu hỏi mẫu"
+editor = "Truy vấn SQL"
+run = "Chạy"
+result = "Kết quả truy vấn"
+tables = "Các bảng"
+nojs = "Cần bật JavaScript để chạy SQL."
+questions = [
+  "Bao nhiêu cửa hàng mang 80% lợi ích?",
+  "Doanh thu tháng này so với tháng trước?",
+  "Ba chiến lược, chiến lược nào hơn?",
+  "Tiền đi từ kênh nào sang kênh nào?",
+  "Mỗi kênh nhận bao nhiêu tiền mỗi tuần?",
+  "Ngành nào chi nhiều nhất so với doanh thu?",
+]
+
+[report]
+title = "Báo cáo Power BI"
+lede = "Mỗi trang trả lời một câu hỏi, tiêu đề là câu trả lời. Bấm vào ảnh để xem cỡ lớn. Báo cáo viết bằng tiếng Anh, trong đó “switched off” nghĩa là bị cắt ít nhất 80%."
+pages = [
+  ["decision", "Quyết định", "Chuyển bao nhiêu tiền, ở cửa hàng nào?"],
+  ["simulator", "Mô phỏng", "Đổi ngân sách thì lợi nhuận ra sao?"],
+  ["evidence", "Bằng chứng", "Vì sao không tin thẳng vào hồi quy?"],
+  ["next_test", "Thử nghiệm tiếp theo", "Thử ở đâu, trong bao lâu?"],
+  ["business", "Từng cửa hàng", "Một cửa hàng nên đổi gì?"],
+  ["data_quality", "Chất lượng dữ liệu", "Số liệu có đáng tin không?"],
+]
+alts = [
+  "Trang Quyết định: chuyển 44.400 USD mỗi tuần giữa các kênh, danh sách cửa hàng nên làm trước, khoảng tin cậy 95% của lợi ích.",
+  "Trang Mô phỏng: thanh trượt đổi ngân sách từng kênh và lợi nhuận gộp dự kiến.",
+  "Trang Bằng chứng: hồi quy so với kết quả đo từ 188 lần cắt hoặc bật lại kênh.",
+  "Trang Thử nghiệm tiếp theo: khả năng nhận ra mức giảm theo số tuần thử.",
+  "Trang Từng cửa hàng: doanh thu, chi phí và mức đổi đề xuất của một cửa hàng.",
+  "Trang Chất lượng dữ liệu: các phép kiểm và số dòng bị loại, kèm lý do.",
+]
+
+[limits]
+title = "Điều dự án chưa chứng minh được"
+rows = [
+  "Các lần cắt kênh không phải thí nghiệm ngẫu nhiên. Cửa hàng có thể dừng quảng cáo vì đang bán kém, nên hiệu quả đọc ra là mức cao nhất có thể.",
+  "Với bảy cách định nghĩa “tắt kênh”, phần tăng nằm từ 25.900 đến 58.300 USD mỗi tuần, và bốn trong bảy khoảng tin cậy có chứa số 0.",
+  "File gốc không có chi phí, nên biên lãi 40% là giả định. Báo cáo có thanh trượt để đổi.",
+  "Display, YouTube và TikTok giữ nguyên vì chỉ chiếm 2% ngân sách, quá ít để đo.",
+  "Đây là dữ liệu cũ của các cửa hàng ẩn danh. Kế hoạch chưa được ai áp dụng.",
+]
+links = [
+  ["Nhật ký quyết định", "https://github.com/VuHongVi/marketing-budget-allocation/blob/main/docs/decision_log.md"],
+  ["Định nghĩa chỉ số", "https://github.com/VuHongVi/marketing-budget-allocation/blob/main/docs/metric_definitions.md"],
+  ["Chất lượng dữ liệu", "https://github.com/VuHongVi/marketing-budget-allocation/blob/main/docs/data_quality.md"],
+]
+links_t = "Tài liệu trong repo (tiếng Anh)"
+next = "Xem hai dự án còn lại"
+contact = "Liên hệ"

@@ -1,0 +1,153 @@
+# Text of the ad budget project page. Change it together with project_vi.toml.
+
+[meta]
+title = "Splitting an ad budget across 90 shops · Vu Hong Vi"
+desc = "Personal project on public data. A regression overrated Google Search almost threefold. I measured it again on 188 channel cuts, then split the budget shop by shop. SQL, dbt, Python, Power BI."
+
+[nav]
+story = "Story"
+sim = "Simulator"
+why = "Choices"
+sql = "SQL"
+report = "Report"
+
+[head]
+back = "Main page"
+kicker = "Personal project, public data"
+title = "Splitting an ad budget across 90 online shops"
+lede = "Short answer: keep the total, and move $44,400 a week between channels in 73 shops. Net sales should rise by $46,300 a week (95% interval: $10,000 to $95,800). The figure is still sensitive to how it is measured. I propose starting in 11 shops, to catch any harm early, and a separate test for real evidence."
+facts = [
+  ["User", "An agency that runs ads for 90 shops and has to approve next week's budget"],
+  ["Data", "90 anonymous shops, August 2019 to June 2024. Budgets use the last 52 weeks of each shop. Anderson (2024), figshare, CC BY 4.0"],
+  ["Tools", "SQL and dbt on DuckDB, Python, Power BI, GitHub Actions"],
+  ["Method", "I worked alone, with AI helping to write code and tests"],
+]
+repo = "Source on GitHub"
+pdf = "Power BI report (PDF)"
+
+[story]
+title = "From a wrong number to a plan, in seven steps"
+note = "The chart changes with each step as you scroll."
+steps = [
+  ["Months with more ad spend also have higher sales", "<p>Each dot is one month of sales for one shop. The question of this project: how much of those sales did the ads actually cause?</p>"],
+  ["The regression says a Google Search dollar brings $6.44", "<p>The usual approach regresses sales on ad spend. For the next dollar it gives $6.44 of net sales for Search, $3.91 for Shopping and $3.27 for Meta.</p><p>That is too high. Budgets tend to rise when demand rises, so the regression credits ads with orders that would have come anyway.</p>"],
+  ["I found 188 times a shop cut a channel by at least 80%, or brought it back", "<p>When one channel is almost cut and the rest changes by no more than 1.5 times, it comes close to an experiment. In 56 of the 188 cases the channel was fully off.</p><p>Sales fall by about 17% and stay there. The real change is only <strong>33% to 64%</strong> of what the regression predicts.</p><p>The line before the cut is not flat either: eight weeks earlier sales sit about 11% lower, then return to near normal, then dip 6% in the week before the cut. Shops may cut because business is bad, so I read these numbers as the most the ads could be worth.</p>"],
+  ["Measured again, no channel breaks even in the median shop", "<p>With a 40% gross margin, $1 has to bring $2.50 to pay for itself. In the median shop Search drops to $2.16, Shopping to $2.49 and Meta to $2.08.</p><p>67% of Search spend, 41% of Shopping spend and 75% of Meta spend sit below break-even.</p>"],
+  ["No single rule works, so the split goes shop by shop", "<p>The plan moves $44,400 a week in 73 of 90 shops, no channel by more than 20%. <strong>11 shops bring 80% of the gain</strong>, and one shop alone brings 31%.</p><p>Shop by shop it is less certain: only 1 of the 73 has a 95% interval fully above zero. For the shop with the largest gain it runs from −$16,900 to $44,800.</p>"],
+  ["About $46,300 more net sales a week", "<p>That is 0.4%, with no extra spend. The 95% interval is $10,000 to $95,800.</p><p>The result depends on how deep a cut counts as “switched off”. I tried seven limits, from 60% to 95%: every one shows a gain, from $25,900 to $58,300. But the interval stays above zero only at 80%, 85% and 90%.</p><p>Starting in 11 shops only shows whether sales fall hard. The expected rise of 0.8% is too small against the usual drift of about 10%.</p><p>Two blanket rules do much worse. Moving Meta money to Shopping lowers sales in 40 of 59 shops.</p>"],
+  ["The next step is a 4-week test", "<p>Switch Meta off in the US for one shop for 4 weeks, with the decision rule agreed before the start. Only 1% of the budget is paused.</p><p>If sales really fall by 30%, as the model expects, the chance to see it is 93%. If they fall by only 17%, it is 43%.</p><p>Going to 8 weeks adds just 4 points, while the sales that could be lost grow by about $217,000.</p>"],
+]
+
+[sim]
+title = "What if every shop changed its budget at once?"
+lede = "The plan above goes shop by shop. Here you can try the opposite: one change for everyone. The project's model runs in your browser and recomputes 500 versions every time you move a slider."
+presets = [
+  ["Meta down 20%", "0,0,-20"],
+  ["All three down 10%", "-10,-10,-10"],
+  ["Search up 20%", "20,0,0"],
+  ["Back to 0", "0,0,0"],
+]
+margin = "Gross margin"
+profit = "Gross profit a week"
+sales = "Net sales a week"
+spend = "Ad spend a week"
+yours = "The change you chose"
+plan = "The shop-by-shop plan"
+plan_sub = "same total spend"
+chart = "Extra gross profit a week, 95% interval"
+shops = "89 shops, one square each"
+helped = "earns more"
+hurt = "earns less"
+same = "unchanged"
+note = "There are 89 shops because one shop spends less than 1% of its sales on ads, too little to measure. The numbers match the Simulator page of the Power BI report."
+loading = "Loading the model…"
+nojs = "Turn on JavaScript to use the simulator."
+
+[why]
+title = "Why I did it this way"
+cols = ["I chose", "Instead of", "Because"]
+rows = [
+  ["Explaining changes against the 8 weeks before", "Explaining the level of sales", "A large shop spends a lot and sells a lot. Using changes keeps size from passing as an ad effect."],
+  ["One model per shop, pulled towards the average (partial pooling)", "One model for all, or 90 separate ones", "The error on 720 unseen shop weeks is 18.0%, against 18.3% for one model for all and 24.7% for the average of recent weeks. It is not much more accurate, but the differences between shops show up again in the other half of the data."],
+  ["Correcting with 188 channel cuts and returns", "Trusting the regression", "On simulated markets with a known answer the regression was off by 2.8 times. After the correction it was off by 1.13."],
+  ["No channel moves by more than 20%", "No limit", "The effects were measured near today's budgets. Further away they are a guess."],
+  ["Leaving out a shop whose ads cost under 1% of sales", "Keeping every shop", "One shop spending 0.4% made the model return $109 per ad dollar. Without it the plan fell from $50,500 to $46,300 a week."],
+  ["Reporting the lower of two estimates", "Reporting the second model's number", "The second model gives +$103,000 on quarters the plan had not seen. It shares the correction factor, so it is not fully independent, and one shop makes 71% of its gain. I use it only to ask whether there is a gain."],
+  ["Keeping the total and splitting it again first", "Cutting 20% where it does not pay", "Cutting may earn more ($63,700 against $18,500 a week), but it rests on the absolute effect of each channel and an assumed margin. A new split only needs to know which channel beats which."],
+  ["A country test inside one shop", "A user-level A/B test", "The ad platform counts a user-level test. A country test is read from the shop's own orders."],
+]
+
+[pipe]
+title = "Where the data goes"
+lede = "Every stage had one hard problem to solve."
+rows = [
+  ["Source", "37 MB public file", "93 accounts, but 4 of them are one company. One stays, which leaves 90 shops."],
+  ["Load", "Python, DuckDB", "An empty spend cell needs a reason before it becomes zero. A cell with clicks but no spend is stopped by a test."],
+  ["Data model", "34 dbt models, 12 facts, 7 dimensions", "The file repeats every order in a country row. Adding it all up overstates orders by 53%, so totals and countries are two fact tables."],
+  ["Estimate", "Python, NumPy, SciPy", "The regression is too optimistic, so there is a correction step and 500 versions of every effect."],
+  ["Decision tables", "Results go back through dbt", "One test recomputes the 95% interval in SQL and matches Python to the cent."],
+  ["Report", "Power BI, DAX, PBIP", "Intervals cannot be added up. DAX adds version by version and only then reads the interval."],
+]
+checks = [
+  ["363", "dbt tests, run again on every change"],
+  ["{pytests}", "Python tests, including the optimiser against SciPy"],
+  ["2.8 → 1.13", "error on simulated markets, before and after the correction"],
+]
+ci = "GitHub Actions reruns the first five stages on every change, then compares every number with the published one."
+ci_link = "See the runs"
+
+[sql]
+title = "Ask the data in SQL"
+lede = "SQLite runs in your browser on 8 tables from the project. Pick a question, or edit the query and press Run (Ctrl + Enter)."
+samples = "Sample questions"
+editor = "SQL query"
+run = "Run"
+result = "Query result"
+tables = "Tables"
+nojs = "Turn on JavaScript to run SQL."
+questions = [
+  "How many shops bring 80% of the gain?",
+  "How do sales compare with the month before?",
+  "Which of the three strategies does best?",
+  "Which channels give money, which get it?",
+  "How much does each channel get a week?",
+  "Who spends most on ads relative to sales?",
+]
+
+[report]
+title = "The Power BI report"
+lede = "Each page answers one question, and its headline is the answer. Click a picture to see it full size. In the report, “switched off” means cut by at least 80%."
+pages = [
+  ["decision", "Decision", "How much money should move, and where?"],
+  ["simulator", "Simulator", "What happens to profit if the budget changes?"],
+  ["evidence", "Evidence", "Why not trust the regression as it is?"],
+  ["next_test", "Next test", "Where should we test, and for how long?"],
+  ["business", "One shop", "What should a single shop change?"],
+  ["data_quality", "Data quality", "Can the numbers be trusted?"],
+]
+alts = [
+  "Decision page: move $44,400 a week between channels, the shops to start with, and the 95% interval of the gain.",
+  "Simulator page: sliders that change the budget of each channel, and the expected gross profit.",
+  "Evidence page: the regression against 188 channel cuts and returns.",
+  "Next test page: the chance to see a drop, by number of test weeks.",
+  "One shop page: sales, spend and the proposed change for a single shop.",
+  "Data quality page: the checks, the rows left out and the reasons.",
+]
+
+[limits]
+title = "What this project does not prove"
+rows = [
+  "The cuts are not randomised experiments. A shop may stop ads because business is already bad, so the effects are the most the ads could be worth.",
+  "Across seven definitions of “switched off” the gain runs from $25,900 to $58,300 a week, and four of the seven intervals include zero.",
+  "The file has no costs, so the 40% margin is an assumption. The report has a slider to change it.",
+  "Display, YouTube and TikTok stay as they are. They are 2% of the budget, too little to measure.",
+  "This is past data from anonymous shops. Nobody has applied the plan yet.",
+]
+links = [
+  ["Decision log", "https://github.com/VuHongVi/marketing-budget-allocation/blob/main/docs/decision_log.md"],
+  ["Metric definitions", "https://github.com/VuHongVi/marketing-budget-allocation/blob/main/docs/metric_definitions.md"],
+  ["Data quality", "https://github.com/VuHongVi/marketing-budget-allocation/blob/main/docs/data_quality.md"],
+]
+links_t = "Documents in the repo"
+next = "See the other two projects"
+contact = "Contact"
