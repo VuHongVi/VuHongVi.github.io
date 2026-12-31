@@ -94,7 +94,7 @@ html:not(.js) .thm{display:none}
 .toolsl{font-size:var(--t2);color:var(--soft);margin:0 0 28px;max-width:40em}
 .toolsl b{font-weight:600;color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
-.cta .lk{margin-left:10px}
+.cta-l{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:0 26px}
 .shots{margin:0}
 .shots-f{position:relative}
 .shots-f::before,.shots-f::after{content:"";position:absolute;width:15px;height:15px;border:solid var(--ink);pointer-events:none}
@@ -122,7 +122,7 @@ html:not(.js) .shots-b button{display:none}
 @media(max-width:940px){.hero-g{grid-template-columns:1fr}.hero h1{margin-bottom:18px}}
 @media(max-width:600px){
  .hero{padding-top:28px}
- .cta .btn{flex:1 1 100%}.cta .lk{margin:0 14px 0 0}
+ .cta .btn{flex:1 1 calc(50% - 7px);padding:0 10px}.cta .btn.pri{flex-basis:100%}.cta-l{gap:0 22px}
  .nums{grid-template-columns:1fr;border-top:0;margin-top:30px}
  .nums div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
  .nums dt{font-size:34px}.nums .long dt{font-size:var(--t5);line-height:1.1}
@@ -273,6 +273,8 @@ html:not(.js) .shots-b button{display:none}
 .sp img{width:100%;border:1px solid var(--line)}
 .sp h3{font-size:30px;margin-bottom:6px}
 .sp .two{display:flex;flex-wrap:wrap;gap:4px 22px;margin:10px 0 0}
+.kinds dd b{display:block;font-size:var(--t1);font-weight:600;color:var(--ink);margin-bottom:2px}
+.sp .two .btn{min-height:44px;padding:0 18px;font-size:var(--t2)}
 .sp .tg{font-size:var(--t2);color:var(--mute);margin:0 0 16px}
 .sp dl{margin:0;display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px 18px}
 .sp dt{font-size:var(--t1);font-weight:600;color:var(--mute);padding-top:4px}

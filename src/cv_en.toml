@@ -1,0 +1,41 @@
+# The CV as a web page, in English. It follows cv/cv.html (the PDF). Edit cv_vi.toml and the PDF too.
+title = "CV of Vu Hong Vi · Data Analyst in Hanoi"
+desc = "CV of Vu Hong Vi, Data Analyst for marketing and sales in Hanoi: experience, skills, projects and education. Also available as a PDF."
+role = "Data Analyst for marketing and sales · Hanoi"
+profile = "I work with business teams from the first question to the final report: I gather requirements, collect and clean data, build dashboards, check every number, and turn findings into proposals that leaders can act on."
+pdf = "Download the PDF"
+skills_t = "Skills"
+projects_t = "Projects"
+projects_note = "Public data. Open a title for the details."
+skills = [
+  ["SQL", "CTEs, window functions, subqueries, aggregation. Amazon Athena, SQL Server, BigQuery"],
+  ["Reporting", "Power BI (DAX, Power Query, star schema), Apache Superset, Looker Studio"],
+  ["Excel", "Pivot tables, advanced formulas, VBA macros, reconciliation workbooks"],
+  ["Python and statistics", "pandas, scikit-learn, statsmodels. Scoring and churn models, A/B test design, hypothesis tests"],
+  ["Data management", "Requirements, KPI definitions, data modelling, data quality checks, dbt basics"],
+  ["AI", "Claude and ChatGPT for SQL, DAX, Python and report automation, with the output checked"],
+  ["English", "Good reading and listening of technical material"],
+]
+projects = [
+  ["ad", "Dec 2026", "Ad budget for 90 online shops", "Corrected a regression with 188 times a shop cut a channel or brought it back, then split 3.2% of the budget again. Estimated gain: about $46,000 more net sales a week (95% interval $10,000 to $96,000; for four of the seven definitions tried it includes zero)."],
+  ["ga4", "Dec 2026", "Holiday sales of the Google store", "Split a 103% rise in daily revenue into conversion (53%) and traffic (44%). A model finds 89% of upcoming buyers in the top 20% of users; a simple rule finds 77%."],
+  ["stock", "Dec 2026", "Stock rules for a wholesaler", "Replayed one year of orders for about 2,000 products. The new rule is estimated to cost £55,000 to £123,000 less a year if 50% to 100% of bulk sales accept a delivery date, at an assumed 40% margin."],
+]
+[[jobs]]
+role = "Data Analyst"
+org = "Minh Tri Thanh Academy (education)"
+when = "Dec 2025 to now"
+rows = [
+  ["Requirements and KPIs.", "Work with Marketing, Sales, Accounting and leadership to turn business questions into data requirements and one shared definition per KPI. Wrote the requirements for ERP dashboards built by developers."],
+  ["Data collection.", "Query the AWS data lake with SQL (Athena), plus Excel exports and the Meta Graph API. Clean and join lead, order, call and learning data in Python."],
+  ["Dashboards.", "Built and run 12 live Superset dashboards and a Power BI model for leadership. Report preparation takes about 75% less time."],
+  ["Accuracy.", "Reconciled leads, orders and ad cost across systems, with 99% of orders matched. Corrected misleading metrics before they reached leadership."],
+  ["From findings to proposals.", "Traced a fall in revenue to fewer high-tier upgrades and fewer leads. Showed that slow handover between teams lowered upgrades, and proposed handover-time rules."],
+  ["Marketing.", "Built a content matrix from lead analysis and proposed lead scoring, Messenger and landing pages, and advisers at peak hours. Cost per lead fell 29%."],
+  ["Customer segments.", "Built grading and scoring that show whom to call first. After lead grading, a call centre and a 15-minute call target, the close rate rose about 50% and cost per order fell 16% (7 campaigns before, 3 after). Lead sources changed too, so I do not claim a cause."],
+]
+[[jobs]]
+role = "English Data Processor"
+org = "Cennos Asia"
+when = "Mar 2025 to Nov 2025"
+rows = [["", "Cleaned and checked e-commerce product data in Excel and an internal CMS: standardised fields, removed duplicates and compared records with the source."]]

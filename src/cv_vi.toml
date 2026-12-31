@@ -1,0 +1,41 @@
+# CV trên web, bản tiếng Việt. Nội dung theo cv/cv.html (bản PDF). Sửa bản này thì sửa cả cv_en.toml và PDF.
+title = "CV của Vũ Hồng Vị · Data Analyst ở Hà Nội"
+desc = "CV của Vũ Hồng Vị, Data Analyst mảng marketing và bán hàng ở Hà Nội: kinh nghiệm, kỹ năng, dự án và học vấn. Có bản PDF tiếng Anh."
+role = "Data Analyst mảng marketing và bán hàng · Hà Nội"
+profile = "Tôi làm việc với các phòng ban từ câu hỏi đầu tiên đến báo cáo cuối cùng: làm rõ yêu cầu, lấy và làm sạch dữ liệu, dựng dashboard, kiểm từng con số, rồi biến kết quả thành đề xuất để lãnh đạo quyết định."
+pdf = "Tải bản PDF (tiếng Anh)"
+skills_t = "Kỹ năng"
+projects_t = "Dự án"
+projects_note = "Dữ liệu công khai. Bấm vào tên để xem chi tiết."
+skills = [
+  ["SQL", "CTE, hàm cửa sổ, truy vấn con, tổng hợp. Amazon Athena, SQL Server, BigQuery"],
+  ["Báo cáo", "Power BI (DAX, Power Query, mô hình sao), Apache Superset, Looker Studio"],
+  ["Excel", "Pivot table, công thức nâng cao, macro VBA, file đối soát"],
+  ["Python và thống kê", "pandas, scikit-learn, statsmodels. Chấm điểm khách hàng, dự đoán khách rời bỏ, A/B test, kiểm định giả thuyết"],
+  ["Quản lý dữ liệu", "Làm rõ yêu cầu, định nghĩa KPI, mô hình dữ liệu, kiểm tra chất lượng, dbt cơ bản"],
+  ["AI", "Dùng Claude và ChatGPT để viết SQL, DAX, Python và tự động hóa báo cáo, có kiểm lại kết quả"],
+  ["Tiếng Anh", "Đọc và nghe tốt tài liệu kỹ thuật"],
+]
+projects = [
+  ["ad", "12/2026", "Chia lại ngân sách quảng cáo cho 90 cửa hàng", "Hiệu chỉnh hồi quy bằng 188 lần cửa hàng cắt hoặc bật lại một kênh, rồi chia lại 3,2% ngân sách. Ước tính thêm khoảng 46.000 USD doanh thu thuần mỗi tuần (khoảng tin cậy 95%: 10.000 đến 96.000; bốn trong bảy cách tính có khoảng chứa số 0)."],
+  ["ga4", "12/2026", "Doanh thu mùa lễ của cửa hàng Google", "Tách mức tăng 103% doanh thu mỗi ngày thành tỷ lệ mua (53%) và lượt truy cập (44%). Mô hình tìm được 89% người sắp mua trong 20% người dùng điểm cao nhất, quy tắc đơn giản tìm được 77%."],
+  ["stock", "12/2026", "Quy tắc tồn kho cho nhà bán sỉ", "Chạy lại một năm đơn hàng của khoảng 2.000 sản phẩm. Quy tắc mới ước tính giảm 55.000 đến 123.000 bảng mỗi năm nếu 50% đến 100% đơn sỉ chịu hẹn ngày giao, với biên lãi giả định 40%."],
+]
+[[jobs]]
+role = "Data Analyst"
+org = "Minh Trí Thành Academy (giáo dục)"
+when = "12/2025 đến nay"
+rows = [
+  ["Yêu cầu và KPI.", "Làm việc với Marketing, Sales, Kế toán và lãnh đạo để đổi câu hỏi kinh doanh thành yêu cầu dữ liệu, thống nhất một định nghĩa cho mỗi KPI. Viết yêu cầu cho dashboard ERP do Dev dựng."],
+  ["Lấy dữ liệu.", "Truy vấn data lake trên AWS bằng SQL (Athena), thêm file Excel và Meta Graph API. Làm sạch và ghép dữ liệu lead, đơn, cuộc gọi và học tập bằng Python."],
+  ["Dashboard.", "Dựng và vận hành 12 dashboard Superset đang chạy, cùng một mô hình Power BI cho lãnh đạo. Thời gian chuẩn bị báo cáo giảm khoảng 75%."],
+  ["Độ chính xác.", "Đối soát lead, đơn và chi phí quảng cáo giữa các hệ thống, 99% đơn khớp được. Sửa các chỉ số gây hiểu nhầm trước khi báo cáo tới lãnh đạo."],
+  ["Từ số liệu đến đề xuất.", "Tìm ra doanh thu giảm vì ít người nâng lên gói cao và ít lead hơn. Chỉ ra việc bàn giao chậm giữa các đội làm giảm tỷ lệ nâng gói, rồi đề xuất quy định thời gian bàn giao."],
+  ["Marketing.", "Dựng ma trận nội dung từ phân tích lead, đề xuất chấm điểm lead, chuyển sang Messenger và landing page, có tư vấn trực giờ cao điểm. Chi phí mỗi lead giảm 29%."],
+  ["Phân nhóm khách hàng.", "Dựng cách phân hạng và chấm điểm để biết nên gọi ai trước. Sau khi phân hạng lead, có tổng đài và mục tiêu gọi trong 15 phút, tỷ lệ chốt tăng khoảng 50%, chi phí mỗi đơn giảm 16% (7 chiến dịch trước so với 3 chiến dịch sau). Nguồn lead cũng đổi nên tôi chưa kết luận nguyên nhân."],
+]
+[[jobs]]
+role = "English Data Processor"
+org = "Cennos Asia"
+when = "3/2025 đến 11/2025"
+rows = [["", "Làm sạch và kiểm tra dữ liệu sản phẩm thương mại điện tử trên Excel và CMS nội bộ: chuẩn hóa trường, xóa trùng, đối chiếu với nguồn."]]

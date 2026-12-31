@@ -22,6 +22,8 @@ GITHUB = "https://github.com/VuHongVi"
 CV = "/Vu_Hong_Vi_CV.pdf"
 HOME = {"vi": "/", "en": "/en/"}
 DEEP = {"vi": "/ngan-sach/", "en": "/en/ad-budget/"}
+CASES = {"ga4": {"vi": "/mua-le/", "en": "/en/holiday-sales/"}, "stock": {"vi": "/ton-kho/", "en": "/en/stock/"}}
+CVPAGE = {"vi": "/cv/", "en": "/en/cv/"}
 
 # ---------------------------------------------------------------- numbers of the main project
 # Source: marketing-budget-allocation, results/metrics.json and results/robustness.json
@@ -156,16 +158,20 @@ def picture(name, alt, sizes, eager=False, lazy_src=False):
 
 
 # ---------------------------------------------------------------- charts
-def interval_chart(title, note, names, subs, rows, lang, low, high, dim=()):
+def interval_chart(title, note, names, subs, rows, lang, low, high, dim=(), none=""):
     def x(v):
         return (v - low) / (high - low) * 100
 
     out = []
     for i, (value, lo, hi) in enumerate(rows):
-        between = f"{thousands(lo, lang, False)} {'to' if lang == 'en' else 'đến'} {thousands(hi, lang, False)}"
+        if lo is None:  # no interval was computed
+            between, bar = none, ""
+        else:
+            between = f"{thousands(lo, lang, False)} {'to' if lang == 'en' else 'đến'} {thousands(hi, lang, False)}"
+            bar = f'<i class="w" style="left:{x(lo):.2f}%;width:{x(hi) - x(lo):.2f}%"></i>'
         out.append(
             f'<div class="iv-r{" dimr" if i in dim else ""}"><div class="iv-l"><b>{names[i]}</b><span>{subs[i]}</span></div>'
-            f'<div class="iv-p" aria-hidden="true"><i class="w" style="left:{x(lo):.2f}%;width:{x(hi) - x(lo):.2f}%"></i>'
+            f'<div class="iv-p" aria-hidden="true">{bar}'
             f'<i class="d" style="left:{x(value):.2f}%"></i></div>'
             f'<div class="iv-v"><b>{thousands(value, lang)}</b><span>{between}</span></div></div>'
         )
@@ -247,9 +253,9 @@ def home(t, lang):
     for s in t["side"]["list"]:
         repo = f"{GITHUB}/{s['repo']}"
         side += (
-            f'<article class="sp" id="{s["id"]}"><a href="{repo}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{crop(s["img"], s["alt"])}</a>'
+            f'<article class="sp" id="{s["id"]}"><a href="{CASES[s["id"]][lang]}" tabindex="-1" aria-hidden="true">{crop(s["img"], s["alt"])}</a>'
             f'<div><h3>{s["title"]}</h3><p class="tg">{s["tags"]}</p><dl><dt>{u["a"]}</dt><dd class="a">{s["a"]}</dd><dt>{u["data"]}</dt><dd>{s["data"]}</dd>'
-            f'<dt>{u["limit"]}</dt><dd>{s["limit"]}</dd></dl><p class="two"><a class="lk" href="{repo}" target="_blank" rel="noopener">{u["github"]}<span class="sr"> ({s["title"]}, {u["new_tab"]})</span></a> <a class="lk" href="{s["pdf"]}">{u["pdf"]}<span class="sr"> ({s["title"]})</span></a></p></div></article>\n'
+            f'<dt>{u["kinds"]}</dt><dd>{s["kinds"]}</dd><dt>{u["limit"]}</dt><dd>{s["limit"]}</dd></dl><p class="two"><a class="btn" href="{CASES[s["id"]][lang]}">{u["case"]}<span class="sr"> ({s["title"]})</span></a> <a class="lk" href="{repo}" target="_blank" rel="noopener">{u["github"]}<span class="sr"> ({s["title"]}, {u["new_tab"]})</span></a> <a class="lk" href="{s["pdf"]}">{u["pdf"]}<span class="sr"> ({s["title"]})</span></a></p></div></article>\n'
         )
     steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["how"]["steps"])
     skills = "".join(
@@ -290,8 +296,8 @@ def home(t, lang):
    <h1 id="name">Vũ Hồng <em>Vị</em></h1>
    <p class="pitch">{h['pitch']}</p>
    <p class="toolsl"><b>{h['tools_label']}:</b> {h['tools']}</p>
-   <div class="cta"><a class="btn pri" href="{CV}" download>{ICON['down']}{h['cta_cv']}</a><a class="btn" href="#exp">{h['cta_work']}</a>
-   <a class="lk" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="lk" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></div>
+   <div class="cta"><a class="btn pri" href="{CV}" download>{ICON['down']}{h['cta_cv']}</a><a class="btn" href="#project">{h['cta_proj']}</a><a class="btn" href="#exp">{h['cta_work']}</a><span class="cta-l"><a class="lk" href="{CVPAGE[lang]}">{h['cta_web']}</a>
+   <a class="lk" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="lk" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></span></div>
   </div>
   <div class="shots" role="group" aria-label="{u['slides']}">
    <div class="shots-f"><ul class="track" id="track">{slides}</ul></div>
@@ -393,7 +399,7 @@ def not_found():
 
 def sitemap():
     urls = ""
-    for pages in (HOME, DEEP):
+    for pages in (HOME, DEEP, *CASES.values(), CVPAGE):
         same = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{v}"/>' for k, v in pages.items())
         urls += "".join(f"<url><loc>{SITE}{v}</loc><lastmod>{date.today()}</lastmod>{same}</url>\n" for v in pages.values())
     return (
@@ -411,6 +417,13 @@ def main():
     save_samples()
     for lang, t in texts.items():
         write(DEEP[lang], deep_page(t, lang))
+    from case import case_page
+    from cv import cv_page
+
+    for lang, t in texts.items():
+        for name in CASES:
+            write(CASES[name][lang], case_page(name, t, lang))
+        write(CVPAGE[lang], cv_page(t, lang))
     write("404.html", not_found())
     write("sitemap.xml", sitemap())
 

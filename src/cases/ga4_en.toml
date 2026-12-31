@@ -1,0 +1,109 @@
+# The GA4 project page. Edit together with ga4_vi.toml. Numbers: results/metrics.json and results/tables of ga4-ecommerce-analytics.
+[meta]
+title = "Why did holiday revenue double? · Vu Hong Vi"
+desc = "Personal project on Google's public GA4 data. Splits a 103% rise into conversion and traffic, finds broken tracking and ranks who buys next. BigQuery SQL, Python, Power BI."
+
+[head]
+title = "What doubled holiday revenue, and who should be reminded next?"
+lede = "Short answer: revenue per day rose 103% against the weeks before the holidays. 53% of the rise came from conversion and 44% from traffic. So next season needs a good offer and a working checkout as well as ads. After the holidays, contacting the top 20% of users by score reaches 89% of upcoming buyers."
+facts = [
+  ["For whom", "The marketing and CRM team of an online store"],
+  ["Data", "Google Merchandise Store, Nov 2020 to Jan 2021: 270,154 users, 5,357 orders. Google has obfuscated the data."],
+  ["Tools", "BigQuery SQL, Python, Power BI, GitHub Actions"],
+  ["Method", "I worked alone and used AI to write code and tests"],
+]
+nums = [
+  ["Measured in the data", "+103%", "revenue per day, holiday season against the weeks before"],
+  ["Measured on test weeks", "89%", "of upcoming buyers are in the top 20% of users by score"],
+  ["Estimate, not tried yet", "+125", "buyers a quarter for each extra point of cart-to-purchase rate"],
+]
+
+[story]
+nav = "Analysis"
+title = "From the question to a proposal"
+[[story.steps]]
+h = "Visitors were far more likely to buy"
+p = "<p>Revenue is sessions times conversion times order value. I split the rise into those three parts.</p><p><strong>Conversion brought 53% and traffic 44%</strong>. Order value brought only 2%. After 20 December, the last shipping day before Christmas, conversion fell below its level before the holidays.</p><p>The data shows which part rose. It does not show why people bought more.</p>"
+chart = "phase"
+cap = "Share of sessions with an order"
+labels = ["Before<br>1–22 Nov", "Holidays<br>23 Nov–20 Dec", "After<br>21 Dec–25 Jan"]
+note = "The holidays beat the weeks before by 0.57 points, 95% interval 0.46 to 0.68."
+[[story.steps]]
+h = "Most visitors leave before the cart"
+p = "<p>Only <strong>17%</strong> of sessions that view a product add it to the cart. It is the weakest step once people look at a product.</p><p>12,545 users added to the cart, and only 21% bought within 7 days. They are the first group to remind. Phones and computers differ by 0.08 points, so I do not treat the device as a problem.</p>"
+chart = "funnel"
+cap = "Share of sessions that go on from the step before"
+labels = ["of sessions view a product", "of those add to the cart", "of those begin checkout", "of those buy"]
+note = "52% of purchase sessions have no tracked checkout, so these rates are lower bounds."
+[[story.steps]]
+h = "Tracking is broken, so do not split money by channel yet"
+p = "<p>The store's own domains are counted as referral and take <strong>32% of revenue</strong>. 26% of sessions have no source at all.</p><p>Once internal referral goes back to the channel before it, Organic Search gets 42% of first orders instead of 35%. This fix comes before any decision on channel budgets.</p>"
+chart = "track"
+cap = "The three largest faults in the data"
+labels = ["of revenue is credited to the store's own domains", "of sessions have no source", "of orders from 26 Jan 2021 show zero revenue, so I count revenue up to 25 Jan only"]
+note = ""
+[[story.steps]]
+h = "The model beats a simple rule only when you contact enough people"
+p = "<p>Each user is scored on the last 28 days, then tested on January weeks the model never saw.</p><p>In the top 20% the model finds 89% of upcoming buyers and a hand-written rule finds 77%. The gap is <strong>12 points</strong>, 95% interval 8 to 17.</p><p><strong>If you contact only 10%, use the rule</strong>: it is simpler and not clearly worse.</p>"
+chart = "gain"
+cap = "Share of upcoming buyers found, by share of users contacted"
+labels = ["Model", "Hand-written rule", "Random choice"]
+note = "The test weeks hold only 267 buyers. Scores rank users; they are not probabilities."
+
+[do]
+nav = "Proposal"
+title = "What I would do"
+note = "Nobody has run these tests yet."
+cols = ["Action", "Based on", "How to check it"]
+rows = [
+  ["Fix the referral list and the missing sources", "32% of revenue is credited to the wrong channel", "Add the store's domains to the GA4 unwanted-referral list, then rerun the data tests a week later"],
+  ["Remind people within 24 hours of an abandoned cart", "Each extra point is 125 buyers, about $8,300 a quarter", "A/B test with a group that gets no reminder. It takes 6,777 users per group, about 14 weeks, to see a rise of 2 points"],
+  ["Score users weekly and remarket to the top 20% only", "Contact 17,625 users instead of 88,126", "Hold back a random 10% of the group to measure extra orders, not just orders"],
+  ["Plan the next peak around conversion", "53% of the rise came from conversion", "Compare weekly conversion with this season, from November on"],
+]
+
+[why]
+title = "Why I chose this way"
+cols = ["I chose", "Instead of", "Reason"]
+rows = [
+  ["An ordered funnel", "Counting each event on its own", "A step counts only if it happens after the step before, in the same session."],
+  ["A split by time", "A random split", "The model must predict weeks that have not happened. A random split lets it see the future."],
+  ["Picking the model on the week of 20 Dec, judging it in January", "Picking and judging on the same weeks", "The first draft did the latter. I separated them so the score is not flattered."],
+  ["A comparison with a hand-written rule", "Reporting the model's score alone", "If a simple rule is good enough, no model is needed."],
+]
+
+[code]
+nav = "SQL"
+title = "The funnel in BigQuery"
+lede = "An excerpt from the step that builds the session table. A flag is true only when the steps happen in order."
+link = "See the whole SQL file"
+
+[report]
+nav = "Report"
+title = "The Power BI report"
+lede = "Six of the ten pages. Click a picture to see it large."
+pages = [
+  ["Funnel", "At which step do visitors leave?", "Funnel page: 21.4% of sessions view a product, 3.6% add to the cart in order."],
+  ["Channels", "Which channel gets the wrong credit?", "Channels page: the store's own domains take 32.2% of revenue."],
+  ["Attribution", "Which channels gain after the fix?", "Attribution page: Organic Search gets 42% of first orders after the fix."],
+  ["Upcoming buyers", "Whom should we contact?", "Purchase propensity page: the top 20% of users hold 89% of buyers."],
+  ["Customers", "Who brings revenue, who returns?", "Customers page: 2.7% of engaged visitors bring 70% of revenue."],
+  ["Data quality", "Can the numbers be trusted?", "Data quality page: 12 tests pass and 3 are documented warnings."],
+]
+
+[limits]
+title = "What this project does not prove"
+rows = [
+  "Google obfuscated the data and altered revenue. The results describe this sample, not Google's business.",
+  "There is no ad cost, so there is no return on ad spend.",
+  "It covers three months and one holiday season.",
+  "A high score means a person is likely to buy. It does not mean a message makes them buy. Only a control group can show that.",
+]
+links_t = "Documents in the repo"
+links = [
+  ["Requirements and metric definitions", "docs/01_business_requirements.md"],
+  ["Data model", "docs/02_data_model.md"],
+  ["Model card", "docs/03_model_card.md"],
+  ["What the AI got wrong, and how it was caught", "docs/ai_corrections.md"],
+]
+next = "See the stock project"

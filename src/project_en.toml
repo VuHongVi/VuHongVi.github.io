@@ -12,6 +12,11 @@ sql = "SQL"
 report = "Report"
 
 [head]
+nums = [
+  ["Measured in the data", "188", "times a shop cut a channel by at least 80%, or brought it back"],
+  ["Model estimate", "$46,300", "more net sales a week, 95% interval $10,000 to $95,800"],
+  ["Assumption", "40%", "gross margin, used to turn sales into profit"],
+]
 back = "Main page"
 kicker = "Personal project, public data"
 title = "Splitting an ad budget across 90 online shops"

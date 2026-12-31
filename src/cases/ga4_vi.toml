@@ -1,0 +1,109 @@
+# Trang dự án GA4. Sửa cùng ga4_en.toml. Số lấy từ results/metrics.json và results/tables của kho ga4-ecommerce-analytics.
+[meta]
+title = "Vì sao doanh thu mùa lễ tăng gấp đôi? · Vũ Hồng Vị"
+desc = "Dự án cá nhân trên dữ liệu GA4 công khai của Google. Tách mức tăng 103% thành tỷ lệ mua và lượt truy cập, tìm lỗi tracking, chấm điểm người sắp mua. BigQuery SQL, Python, Power BI."
+
+[head]
+title = "Doanh thu mùa lễ tăng gấp đôi nhờ đâu, và nên nhắc ai mua tiếp?"
+lede = "Trả lời ngắn: doanh thu mỗi ngày tăng 103% so với trước mùa lễ. 53% phần tăng đến từ tỷ lệ mua, 44% từ lượt truy cập. Vì vậy mùa sau nên chuẩn bị cả ưu đãi và khâu thanh toán, không chỉ quảng cáo. Sau lễ, liên hệ 20% người dùng có điểm cao nhất là gặp được 89% người sắp mua."
+facts = [
+  ["Người dùng", "Đội marketing và CRM của một cửa hàng online"],
+  ["Dữ liệu", "Google Merchandise Store, 11/2020 đến 1/2021: 270.154 người dùng, 5.357 đơn. Google đã làm mờ dữ liệu."],
+  ["Công cụ", "BigQuery SQL, Python, Power BI, GitHub Actions"],
+  ["Cách làm", "Tôi làm một mình, có dùng AI để viết mã và kiểm thử"],
+]
+nums = [
+  ["Số đo từ dữ liệu", "+103%", "doanh thu mỗi ngày, mùa lễ so với trước lễ"],
+  ["Số đo trên tuần kiểm tra", "89%", "người sắp mua nằm trong 20% người dùng có điểm cao nhất"],
+  ["Ước tính, chưa ai thử", "+125", "người mua trong một quý, nếu tỷ lệ mua sau khi bỏ giỏ tăng được 1 điểm"],
+]
+
+[story]
+nav = "Phân tích"
+title = "Từ câu hỏi đến đề xuất"
+[[story.steps]]
+h = "Người vào xem mua nhiều hơn hẳn"
+p = "<p>Doanh thu bằng lượt truy cập nhân tỷ lệ mua nhân giá trị đơn. Tôi tách mức tăng theo ba phần đó.</p><p><strong>Tỷ lệ mua đóng góp 53%, lượt truy cập 44%</strong>, giá trị đơn chỉ 2%. Sau ngày 20/12, hạn giao hàng trước Giáng sinh, tỷ lệ mua tụt xuống thấp hơn cả trước lễ.</p><p>Dữ liệu cho biết phần nào tăng, chưa cho biết vì sao khách mua nhiều hơn.</p>"
+chart = "phase"
+cap = "Tỷ lệ phiên có đơn hàng"
+labels = ["Trước lễ<br>1–22/11", "Mùa lễ<br>23/11–20/12", "Sau lễ<br>21/12–25/1"]
+note = "Mùa lễ hơn trước lễ 0,57 điểm, khoảng tin cậy 95%: 0,46 đến 0,68."
+[[story.steps]]
+h = "Khách rời đi nhiều nhất trước khi thêm vào giỏ"
+p = "<p>Chỉ <strong>17%</strong> phiên xem sản phẩm có thêm vào giỏ. Đây là bước yếu nhất sau khi khách đã xem hàng.</p><p>12.545 người đã thêm vào giỏ, nhưng chỉ 21% mua trong 7 ngày. Nhóm này đáng nhắc trước. Điện thoại và máy tính chênh nhau 0,08 điểm, nên tôi không coi thiết bị là vấn đề.</p>"
+chart = "funnel"
+cap = "Tỷ lệ phiên đi tiếp từ bước trước"
+labels = ["phiên có xem sản phẩm", "xem xong thì thêm vào giỏ", "có giỏ thì bắt đầu thanh toán", "bắt đầu thanh toán thì mua"]
+note = "52% phiên mua hàng không ghi được bước thanh toán, nên các tỷ lệ này là mức thấp nhất."
+[[story.steps]]
+h = "Tracking hỏng, chưa nên chia tiền theo kênh"
+p = "<p>Tên miền của chính cửa hàng bị ghi là nguồn giới thiệu và nhận <strong>32% doanh thu</strong>. 26% phiên không có nguồn nào.</p><p>Khi trả phần giới thiệu nội bộ về đúng kênh trước đó, Organic Search nhận 42% đơn đầu tiên, thay vì 35%. Sửa lỗi này phải làm trước mọi quyết định về ngân sách kênh.</p>"
+chart = "track"
+cap = "Ba lỗi lớn nhất trong dữ liệu"
+labels = ["doanh thu bị ghi cho tên miền của chính cửa hàng", "phiên không có nguồn", "đơn từ 26/1/2021 bị ghi doanh thu bằng 0, nên tôi chỉ tính doanh thu đến 25/1"]
+note = ""
+[[story.steps]]
+h = "Mô hình chỉ hơn quy tắc đơn giản khi liên hệ đủ rộng"
+p = "<p>Tôi chấm điểm từng người theo hành vi 28 ngày gần nhất, rồi thử trên các tuần tháng 1 mà mô hình chưa thấy.</p><p>Ở nhóm 20% điểm cao nhất, mô hình tìm được 89% người sắp mua, quy tắc viết tay được 77%. Chênh <strong>12 điểm</strong>, khoảng tin cậy 8 đến 17.</p><p><strong>Nếu chỉ liên hệ 10% thì dùng quy tắc</strong>: đơn giản hơn mà không kém rõ rệt.</p>"
+chart = "gain"
+cap = "Phần người sắp mua tìm được, theo tỷ lệ người dùng được liên hệ"
+labels = ["Mô hình", "Quy tắc viết tay", "Chọn ngẫu nhiên"]
+note = "Tuần kiểm tra chỉ có 267 người mua. Điểm dùng để xếp hạng, không phải xác suất mua."
+
+[do]
+nav = "Đề xuất"
+title = "Tôi đề xuất làm gì"
+note = "Chưa ai chạy các thử nghiệm này."
+cols = ["Việc nên làm", "Dựa vào", "Cách kiểm chứng"]
+rows = [
+  ["Sửa nguồn giới thiệu và phiên thiếu nguồn", "32% doanh thu đang ghi sai kênh", "Thêm tên miền của cửa hàng vào danh sách loại trừ trong GA4, một tuần sau chạy lại kiểm thử dữ liệu"],
+  ["Nhắc khách bỏ giỏ trong 24 giờ", "Mỗi điểm tăng thêm là 125 người mua, khoảng 8.300 USD mỗi quý", "A/B test có nhóm không nhắc. Cần 6.777 người mỗi nhóm, khoảng 14 tuần, để thấy mức tăng 2 điểm"],
+  ["Chấm điểm hằng tuần, chỉ quảng cáo lại cho nhóm 20%", "Liên hệ 17.625 người thay vì 88.126", "Giữ lại ngẫu nhiên 10% trong nhóm để đo số đơn thật sự tăng thêm"],
+  ["Chuẩn bị mùa lễ sau quanh tỷ lệ mua", "53% phần tăng đến từ tỷ lệ mua", "So tỷ lệ mua từng tuần với mùa lễ này, bắt đầu từ tháng 11"],
+]
+
+[why]
+title = "Vì sao tôi chọn cách này"
+cols = ["Tôi chọn", "Thay vì", "Lý do"]
+rows = [
+  ["Phễu theo đúng thứ tự", "Đếm riêng từng sự kiện", "Một bước chỉ được tính khi xảy ra sau bước trước trong cùng một phiên."],
+  ["Chia dữ liệu theo thời gian", "Chia ngẫu nhiên", "Mô hình phải đoán tuần chưa xảy ra. Chia ngẫu nhiên thì nó thấy trước tương lai."],
+  ["Chọn mô hình ở tuần 20/12, chấm ở tháng 1", "Chọn và chấm trên cùng tuần", "Bản nháp đầu làm cách thứ hai. Tôi tách ra để điểm không bị đẹp hơn thực tế."],
+  ["So với một quy tắc viết tay", "Chỉ báo điểm của mô hình", "Nếu quy tắc đơn giản đã đủ tốt thì không cần mô hình."],
+]
+
+[code]
+nav = "SQL"
+title = "Phễu trong BigQuery"
+lede = "Trích từ bước dựng bảng phiên. Mỗi cờ chỉ bật khi các bước xảy ra đúng thứ tự."
+link = "Xem cả file SQL"
+
+[report]
+nav = "Báo cáo"
+title = "Báo cáo Power BI"
+lede = "Sáu trong mười trang, viết bằng tiếng Anh. Bấm vào ảnh để xem cỡ lớn."
+pages = [
+  ["Phễu", "Khách rời đi ở bước nào?", "Trang Phễu: 21,4% phiên xem sản phẩm, 3,6% thêm vào giỏ đúng thứ tự."],
+  ["Kênh", "Kênh nào được ghi công sai?", "Trang Kênh: tên miền của cửa hàng nhận 32,2% doanh thu."],
+  ["Ghi công", "Sửa lỗi xong thì kênh nào tăng?", "Trang Ghi công: Organic Search nhận 42% đơn đầu tiên sau khi sửa."],
+  ["Người sắp mua", "Nên liên hệ ai?", "Trang Người sắp mua: 20% người dùng điểm cao nhất chứa 89% người mua."],
+  ["Khách hàng", "Ai mang doanh thu, ai quay lại?", "Trang Khách hàng: 2,7% người dùng có tương tác mang 70% doanh thu."],
+  ["Chất lượng dữ liệu", "Số liệu có đáng tin không?", "Trang Chất lượng dữ liệu: 12 kiểm thử đạt, 3 cảnh báo có ghi lý do."],
+]
+
+[limits]
+title = "Điều dự án chưa chứng minh được"
+rows = [
+  "Google đã làm mờ dữ liệu và đổi doanh thu. Kết quả nói về bộ mẫu này, không nói về việc kinh doanh của Google.",
+  "Không có chi phí quảng cáo, nên không tính được lợi nhuận trên quảng cáo.",
+  "Chỉ có ba tháng và một mùa lễ.",
+  "Điểm cao nghĩa là người đó dễ mua, chưa chắc tin nhắn khiến họ mua. Phải có nhóm đối chứng mới biết.",
+]
+links_t = "Tài liệu trong repo (tiếng Anh)"
+links = [
+  ["Yêu cầu và định nghĩa chỉ số", "docs/01_business_requirements.md"],
+  ["Mô hình dữ liệu", "docs/02_data_model.md"],
+  ["Mô tả mô hình dự đoán", "docs/03_model_card.md"],
+  ["AI đã sai gì, phát hiện thế nào", "docs/ai_corrections.md"],
+]
+next = "Xem dự án tồn kho"

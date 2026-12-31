@@ -30,6 +30,9 @@ q = "Câu hỏi"
 a = "Trả lời"
 data = "Dữ liệu"
 limit = "Giới hạn"
+back = "Trang chính"
+kinds = "Loại số"
+case = "Xem bản đầy đủ"
 foot = "Số của dự án lấy từ bộ dữ liệu công khai, nguồn ghi trong từng repo. Dashboard mẫu dùng dữ liệu minh họa. Số ở công ty chỉ là tỷ lệ hoặc mức thay đổi."
 pdf = "Báo cáo Power BI (PDF)"
 
@@ -39,6 +42,8 @@ pitch = "Tôi phân tích dữ liệu marketing và bán hàng: tìm xem lead v�
 tools_label = "Công cụ"
 tools = "SQL (Athena, SQL Server, BigQuery), Power BI (DAX), Superset, Python, Excel"
 cta_cv = "Tải CV (PDF)"
+cta_proj = "Xem dự án"
+cta_web = "Xem CV trên web"
 cta_work = "Xem việc tôi làm"
 nums = [
   ["29%", "chi phí mỗi lead giảm, sau khi <a href=\"#exp\">các đề xuất của tôi</a> được áp dụng"],
@@ -182,6 +187,7 @@ title = "Doanh thu mùa lễ tăng gấp đôi nhờ đâu?"
 tags = "BigQuery SQL, Python, Power BI (10 trang)"
 a = "Doanh thu mỗi ngày tăng 103%: 53% nhờ tỷ lệ chuyển đổi, 44% nhờ lượt truy cập. Tôi đề xuất nhắc khách bỏ giỏ trong 24 giờ, và chỉ quảng cáo lại cho 20% người dùng có điểm cao nhất. Nhóm đó chứa 89% người sắp mua, còn một quy tắc viết tay tìm được 77% (chênh 12 điểm, khoảng tin cậy 8 đến 17). Nếu chỉ liên hệ 10% thì quy tắc viết tay tốt ngang mô hình."
 data = "Google Merchandise Store, 11/2020 đến 1/2021: 270.154 người dùng, 5.357 đơn. Google đã làm mờ dữ liệu."
+kinds = "Số đo: mức tăng 103%, tỷ lệ 53% và 44%, số lỗi tracking. Thử trên tuần tháng 1: 89% và 77%."
 limit = "Doanh thu ngừng ghi từ 26/1/2021 và 26% phiên không có nguồn, nên phần kênh chỉ dùng để tham khảo."
 [[side.list]]
 id = "stock"
@@ -193,6 +199,7 @@ title = "Nhà bán sỉ nên giữ bao nhiêu hàng?"
 tags = "SQL và dbt, Python, Power BI (6 trang)"
 a = "Đổi quy tắc đặt hàng ở hai chỗ: đặt theo mùa vụ năm trước, và hẹn ngày giao cho đơn sỉ lớn. Chi phí giảm khoảng 123.000 bảng mỗi năm (28%) nếu mọi khách sỉ chịu chờ, 55.000 bảng nếu một nửa chịu chờ. Mười khách chiếm 65% đơn sỉ lớn, nên hỏi họ trước."
 data = "Nhà bán quà tặng ở Anh, 5.100 sản phẩm, đơn hàng 12/2009 đến 12/2011."
+kinds = "Số đo: mười khách chiếm 65%. Ước tính từ mô hình: các mức giảm chi phí. Giả định: biên lãi, chi phí giữ hàng, thời gian chờ hàng."
 limit = "Giả định biên lãi 40%, chi phí giữ hàng 25% mỗi năm, hàng về sau 4 tuần. Đơn sỉ thật ra bán rẻ hơn giá trung bình 17%; tính theo giá đó thì còn 92.000 và 53.000 bảng. Đây là phép chạy lại đơn cũ, chưa phải kết quả thật."
 
 [ab]

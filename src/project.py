@@ -9,6 +9,8 @@ from html import escape
 
 from build import DEFINITIONS, DEEP, GITHUB, HOME, ICON, LINKEDIN, OPTIONS, ROOT, SITE, footer, head, interval_chart, topbar
 
+from case import numbers
+
 REPO = f"{GITHUB}/marketing-budget-allocation"
 PDF = "/files/ad-budget-report.pdf"
 PYTHON_TESTS = 103  # marketing-budget-allocation, printed by pytest
@@ -137,6 +139,7 @@ def deep_page(t, lang):
  <h1 id="page-t">{h['title']}</h1>
  <p class="lede">{h['lede']}</p>
  <div class="go"><a class="btn pri" href="{REPO}" {out}>{h['repo']}</a><a class="btn" href="{PDF}">{ICON['down']}{h['pdf']}</a></div>
+ {numbers(h["nums"])}
  <dl class="facts">{facts}</dl>
 </section>
 

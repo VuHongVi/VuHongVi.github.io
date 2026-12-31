@@ -1,0 +1,113 @@
+# Trang dự án tồn kho. Sửa cùng stock_en.toml. Số lấy từ results/metrics.json và results/robustness.json của kho clv-driven-inventory.
+[meta]
+title = "Nhà bán sỉ nên giữ bao nhiêu hàng? · Vũ Hồng Vị"
+desc = "Dự án cá nhân trên dữ liệu bán hàng công khai. Chạy lại một năm đơn thật dưới các quy tắc đặt hàng khác nhau, tính từng ý tưởng ra tiền. SQL, dbt, Python, Power BI."
+
+[head]
+title = "Nhà bán sỉ nên giữ bao nhiêu hàng?"
+lede = "Trả lời ngắn: đổi quy tắc đặt hàng ở hai chỗ. Đơn sỉ lớn thì hẹn ngày giao, hàng còn lại thì đặt theo mùa vụ năm trước. Chi phí ước tính giảm 123.000 bảng mỗi năm nếu mọi khách sỉ chịu chờ, 55.000 bảng nếu một nửa chịu chờ. Việc đầu tiên là gọi mười khách."
+facts = [
+  ["Người dùng", "Người phụ trách mua hàng và bán sỉ"],
+  ["Dữ liệu", "Nhà bán quà tặng ở Anh, 5.100 sản phẩm, đơn từ 12/2009 đến 12/2011. Chen (2012), UCI, CC BY 4.0"],
+  ["Công cụ", "SQL và dbt trên DuckDB, Python, Power BI, GitHub Actions"],
+  ["Cách làm", "Tôi làm một mình, có dùng AI để viết mã và kiểm thử"],
+]
+nums = [
+  ["Số đo từ dữ liệu", "65%", "đơn sỉ lớn, tính theo tiền, đến từ mười khách"],
+  ["Ước tính từ mô hình", "£55–123K", "chi phí giảm mỗi năm, khi 50% đến 100% đơn sỉ chịu chờ"],
+  ["Giả định", "40%", "biên lãi gộp. Chi phí giữ hàng 25% mỗi năm và 4 tuần chờ hàng cũng là giả định"],
+]
+
+[story]
+nav = "Phân tích"
+title = "Từ câu hỏi đến đề xuất"
+[[story.steps]]
+h = "Một đơn sỉ lớn làm quy tắc cũ đặt thừa"
+p = "<p>Quy tắc quen thuộc là đặt theo mức bán trung bình gần đây. Tháng 5/2011, một khách mua 888 bát cho mèo, bằng 92 tuần bán bình thường, rồi không mua lại sản phẩm đó.</p><p>Quy tắc tưởng nhu cầu tăng: một tuần sau, nó nâng mức tồn từ <strong>84 lên 1.010 cái</strong>.</p>"
+chart = "bowl"
+cap = "Mức tồn quy tắc cũ đặt ra cho bát mèo, số cái"
+labels = ["thứ Hai tuần có đơn sỉ", "thứ Hai tuần sau"]
+note = ""
+[[story.steps]]
+h = "Thử chín ý tưởng, ba ý đáng làm"
+p = "<p>Tôi chạy lại 51 tuần đơn thật, từng sản phẩm, dưới mỗi quy tắc. Mọi ý tưởng được tính bằng cùng một thước: tiền giữ hàng cộng lãi mất đi khi hết hàng.</p><p><strong>Bất ngờ:</strong> giữ hàng riêng cho khách giá trị cao lại lỗ thêm 28.000 bảng. Giá trị khách hàng giúp biết nên gọi ai, không giúp biết nên giữ bao nhiêu hàng.</p>"
+chart = "ideas"
+cap = "Chi phí giảm được mỗi năm, theo từng ý tưởng"
+labels = ["Hẹn ngày giao cho đơn sỉ lớn", "Đặt theo mùa vụ năm trước", "Rút thời gian chờ hàng còn 2 tuần", "Một mức phục vụ 98% cho mọi hàng", "Mức phục vụ theo nhóm ABC", "Hệ số riêng theo nhóm ABC", "Hệ số riêng theo giá trị khách", "Giữ hàng riêng cho khách lớn", "Hệ số riêng từng sản phẩm"]
+subs = ["nếu mọi khách chịu chờ", "tính thêm trên ý đầu", "tính thêm trên hai ý đầu", "", "cách trong sách", "", "", "", "học theo nhiễu"]
+none = "không tính khoảng"
+note = "Nghìn bảng mỗi năm. Thanh ngang: khoảng tin cậy 95%. Từ dòng thứ ba, mỗi ý được tính thêm trên hai ý đầu."
+[[story.steps]]
+h = "Kết quả phụ thuộc vào việc khách có chịu chờ không"
+p = "<p>File gốc không cho biết khách sỉ có chịu chờ hay không. Vì vậy tôi tính cho từng mức đồng ý, thay vì chỉ báo con số đẹp nhất.</p><p>Tính riêng, việc hẹn ngày giao chỉ có lợi khi ít nhất <strong>37%</strong> đơn sỉ chịu chờ. Đặt theo mùa vụ thì không cần ai đồng ý, và vẫn giảm được 29.000 bảng.</p>"
+chart = "accept"
+cap = "Chi phí giảm được mỗi năm, theo tỷ lệ đơn sỉ chịu chờ"
+labels = ["100% chịu chờ", "80%", "60%", "50%", "40%", "Chỉ đặt theo mùa vụ"]
+subs = ["", "", "", "", "", "không ai phải chờ"]
+note = "Nghìn bảng mỗi năm. Khách không chịu chờ thì coi như mất đơn, mất cả lãi."
+[[story.steps]]
+h = "Khách lớn đang im lặng thì nên gọi"
+p = "<p>Một khách thường mua 10 ngày một lần mà im 39 ngày thì đáng lo hơn khách mua hai lần mỗi năm. Tôi so mỗi khách với nhịp mua của chính họ.</p><p>Danh sách có <strong>72 khách</strong>, tổng doanh thu có nguy cơ mất khoảng 121.000 bảng mỗi năm.</p>"
+chart = "gone"
+cap = "Tỷ lệ khách lớn không quay lại, thử trên 7 thời điểm trong quá khứ"
+labels = ["khách có trong danh sách", "khách lớn còn lại"]
+note = "Danh sách tìm đúng người dễ rời đi. Gọi điện có giữ được họ không thì chưa biết."
+
+[do]
+nav = "Đề xuất"
+title = "Tôi đề xuất làm gì"
+note = "Chưa ai áp dụng các đề xuất này."
+cols = ["Việc nên làm", "Dựa vào", "Điều kiện"]
+rows = [
+  ["Gọi mười khách sỉ lớn nhất, hỏi họ có chịu hẹn ngày giao không", "Mười khách này chiếm 65% đơn sỉ lớn", "Chỉ đổi quy tắc nếu ít nhất 37% đơn sỉ chịu chờ"],
+  ["Đặt hàng theo mùa vụ năm trước", "Giảm 29.000 bảng mỗi năm, không cần khách đồng ý", "Mới thử trên một mùa Giáng sinh"],
+  ["Thương lượng để hàng về nhanh hơn", "Mỗi tuần nhanh hơn đáng giá khoảng 35.000 bảng mỗi năm", "Phí giao nhanh phải thấp hơn mức đó"],
+  ["Gọi một nửa trong 72 khách im lặng, chọn ngẫu nhiên", "46% khách trong danh sách không quay lại, nhóm còn lại 11%", "Cần 322 khách, khoảng 11 tháng, để thấy mức tăng 15 điểm"],
+]
+
+[why]
+title = "Vì sao tôi chọn cách này"
+cols = ["Tôi chọn", "Thay vì", "Lý do"]
+rows = [
+  ["Chạy lại đơn hàng thật", "Công thức với nhu cầu phân phối chuẩn", "Nhu cầu ở đây lên xuống theo mùa và có đơn đột biến, đúng chỗ công thức hay sai."],
+  ["So với quy tắc đơn giản ở mức tốt nhất của nó", "So với tồn kho hiện tại", "File không có tồn kho. Cho quy tắc cũ điều kiện tốt nhất thì so sánh mới công bằng."],
+  ["Tính bằng tiền", "Đặt mức phục vụ cố định, như 98%", "Hai khoản chi phí cộng được với nhau. Mức phục vụ là một ý kiến."],
+  ["Học hệ số ở nửa năm này, chấm ở nửa năm kia", "Chấm trên chính dữ liệu đã học", "2.000 hệ số khớp quá khứ rất đẹp, nhưng sang nửa năm kia thì tốn thêm 175.000 bảng."],
+]
+
+[code]
+nav = "SQL"
+title = "Ghép phiếu hoàn với đơn gốc"
+lede = "Trích từ một model dbt. ASOF JOIN tìm lần bán gần nhất trước phiếu hoàn, cùng khách, cùng sản phẩm, cùng số lượng. Chỉ bỏ dòng số âm thì doanh thu bị tính thừa 11%."
+link = "Xem cả model dbt"
+
+[report]
+nav = "Báo cáo"
+title = "Báo cáo Power BI"
+lede = "Mỗi trang trả lời một câu hỏi. Báo cáo viết bằng tiếng Anh và tính cho trường hợp mọi khách sỉ chịu chờ. Bấm vào ảnh để xem cỡ lớn."
+pages = [
+  ["Quyết định", "Đổi quy tắc nào thì có lợi?", "Trang Quyết định: hai thay đổi giảm 122.958 bảng mỗi năm nếu mọi khách sỉ chịu chờ."],
+  ["Mô phỏng", "Nếu chi phí khác đi thì sao?", "Trang Mô phỏng: quy tắc mới rẻ hơn ở cả 25 tổ hợp giả định, nếu mọi khách sỉ chịu chờ."],
+  ["Danh sách đặt hàng", "Thứ Hai này đặt gì?", "Trang Danh sách đặt hàng: 2.147 sản phẩm, mức tồn 0,86 triệu bảng thay vì 2,88 triệu."],
+  ["Khách hàng", "Nên gọi ai? Mức £133,928 trong ảnh chưa trừ phiếu hoàn, trừ rồi còn khoảng 121.000.", "Trang Khách hàng: 72 khách lớn đang im lặng, kèm nhịp mua thường ngày."],
+  ["Từng sản phẩm", "Sản phẩm này bán ra sao?", "Trang Từng sản phẩm: nhu cầu theo tuần, người mua và quốc gia của một sản phẩm."],
+  ["Chất lượng dữ liệu", "Số liệu có đáng tin không?", "Trang Chất lượng dữ liệu: kết quả kiểm thử của lần chạy gần nhất."],
+]
+
+[limits]
+title = "Điều dự án chưa chứng minh được"
+rows = [
+  "Chưa ai biết khách sỉ có chịu chờ không. Mức 123.000 bảng cần tất cả cùng đồng ý.",
+  "Đơn sỉ thật ra bán rẻ hơn giá trung bình 17%. Tính theo giá đó thì còn 92.000 bảng nếu mọi khách chịu chờ, 53.000 nếu một nửa.",
+  "Biên lãi, chi phí giữ hàng và thời gian chờ hàng là giả định. Trang Mô phỏng cho phép đổi cả ba.",
+  "Mức giảm được so với một quy tắc đơn giản, không phải so với cách công ty đang làm.",
+  "Đơn không đặt được vì hết hàng thì không có trong file, nên nhu cầu thật có thể cao hơn.",
+]
+links_t = "Tài liệu trong repo (tiếng Anh)"
+links = [
+  ["Báo cáo cho quản lý", "docs/executive_report.md"],
+  ["Nhật ký quyết định", "docs/decision_log.md"],
+  ["Định nghĩa chỉ số", "docs/metric_definitions.md"],
+  ["AI đã sai gì, phát hiện thế nào", "docs/ai_corrections.md"],
+]
+next = "Xem dự án ngân sách quảng cáo"

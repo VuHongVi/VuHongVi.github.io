@@ -1,0 +1,113 @@
+# The stock project page. Edit together with stock_vi.toml. Numbers: results/metrics.json and results/robustness.json of clv-driven-inventory.
+[meta]
+title = "How much stock should a wholesaler hold? · Vu Hong Vi"
+desc = "Personal project on public sales data. Replays one year of real orders under different ordering rules and prices every idea. SQL, dbt, Python, Power BI."
+
+[head]
+title = "How much stock should a wholesaler hold?"
+lede = "Short answer: change the ordering rule in two places. Give large bulk orders a delivery date, and order the rest by last year's season. The estimated cost falls by £123,000 a year if every bulk customer agrees to wait, and by £55,000 if half do. The first step is ten phone calls."
+facts = [
+  ["For whom", "The people who buy stock and serve bulk customers"],
+  ["Data", "UK gift wholesaler, 5,100 products, orders from Dec 2009 to Dec 2011. Chen (2012), UCI, CC BY 4.0"],
+  ["Tools", "SQL and dbt on DuckDB, Python, Power BI, GitHub Actions"],
+  ["Method", "I worked alone and used AI to write code and tests"],
+]
+nums = [
+  ["Measured in the data", "65%", "of bulk sales come from ten customers"],
+  ["Model estimate", "£55–123K", "lower cost a year, if 50% to 100% of bulk sales accept the wait"],
+  ["Assumption", "40%", "gross margin. A 25% yearly holding cost and a 4-week lead time are assumed too"],
+]
+
+[story]
+nav = "Analysis"
+title = "From the question to a proposal"
+[[story.steps]]
+h = "One bulk order makes the old rule overbuy"
+p = "<p>The usual rule orders by average recent sales. In May 2011 one customer bought 888 cat bowls, 92 normal weeks of sales, and did not buy that bowl again.</p><p>The rule reads it as rising demand. A week later it lifts the stock level from <strong>84 to 1,010 bowls</strong>.</p>"
+chart = "bowl"
+cap = "Stock level the old rule sets for the cat bowl, in units"
+labels = ["Monday of the week of the bulk order", "Monday a week later"]
+note = ""
+[[story.steps]]
+h = "Nine ideas tried, three worth doing"
+p = "<p>I replayed 51 weeks of real orders, product by product, under each rule. Every idea is judged the same way: the cost of keeping stock plus the margin lost on empty shelves.</p><p><strong>The surprise:</strong> reserving stock for high-value customers loses £28,000 more. Customer value helps to decide whom to call, not how much to stock.</p>"
+chart = "ideas"
+cap = "Lower cost a year, by idea"
+labels = ["Give bulk orders a delivery date", "Follow last year's season", "Cut lead time to 2 weeks", "One 98% service level for all", "Service levels by ABC class", "Own factor per ABC class", "Own factor by customer value", "Reserve stock for key customers", "Own factor per product"]
+subs = ["if every customer waits", "on top of the first idea", "on top of the first two", "", "the textbook way", "", "", "", "it learns noise"]
+none = "no interval"
+note = "Thousand pounds a year. Bar: 95% interval. From the third row on, each idea comes on top of the first two."
+[[story.steps]]
+h = "It depends on whether customers will wait"
+p = "<p>The file does not show whether bulk customers would wait. So I computed every level of acceptance instead of reporting only the best case.</p><p>On its own, the delivery date pays only if at least <strong>37%</strong> of bulk sales accept it. Following the season needs nobody's agreement and still saves £29,000.</p>"
+chart = "accept"
+cap = "Lower cost a year, by share of bulk sales that accept the wait"
+labels = ["100% accept", "80%", "60%", "50%", "40%", "Season rule only"]
+subs = ["", "", "", "", "", "nobody has to wait"]
+note = "Thousand pounds a year. An order that is refused counts as lost, with its whole margin."
+[[story.steps]]
+h = "Call the large customers who went silent"
+p = "<p>A customer who buys every 10 days and has been silent for 39 is a bigger worry than one who buys twice a year. I compare each customer with their own rhythm.</p><p>The list has <strong>72 customers</strong>, with about £121,000 of yearly sales at risk.</p>"
+chart = "gone"
+cap = "Share of large customers who did not come back, tested on 7 past dates"
+labels = ["of customers on the list", "of the other large customers"]
+note = "The list finds people who are likely to leave. Whether a call keeps them is not known yet."
+
+[do]
+nav = "Proposal"
+title = "What I would do"
+note = "Nobody has put these proposals in place yet."
+cols = ["Action", "Based on", "Condition"]
+rows = [
+  ["Call the ten largest bulk customers and ask if they would accept a delivery date", "These ten place 65% of bulk sales", "Change the rule only if at least 37% of bulk sales accept"],
+  ["Order by last year's season", "Saves £29,000 a year without anyone's agreement", "Tested on one Christmas only"],
+  ["Negotiate a shorter lead time", "Each week less is worth about £35,000 a year", "Faster delivery must cost less than that"],
+  ["Call half of the 72 silent customers, chosen at random", "46% of listed customers did not come back, against 11% of the others", "It takes 322 names, about 11 months, to see a rise of 15 points"],
+]
+
+[why]
+title = "Why I chose this way"
+cols = ["I chose", "Instead of", "Reason"]
+rows = [
+  ["Replaying real orders", "A formula with normally distributed demand", "Demand here is seasonal and has sudden bulk orders, which is where the formula fails."],
+  ["Comparing with a simple rule at its own best setting", "Comparing with today's stock", "The file has no stock levels. Giving the old rule its best chance keeps the comparison fair."],
+  ["Counting in money", "A fixed service level such as 98%", "Two costs in pounds can be added up. A service level is an opinion."],
+  ["Learning factors on one half-year, judging on the other", "Judging on the data they were learned from", "2,000 factors fit the past perfectly, then cost £175,000 more on the other half-year."],
+]
+
+[code]
+nav = "SQL"
+title = "Matching credit notes to sales"
+lede = "An excerpt from a dbt model. The as-of join finds the latest sale before the credit note, for the same customer, product and quantity. Simply dropping negative lines overstates sales by 11%."
+link = "See the whole dbt model"
+
+[report]
+nav = "Report"
+title = "The Power BI report"
+lede = "Each page answers one question. The report shows the case in which every bulk customer agrees to wait. Click a picture to see it large."
+pages = [
+  ["Decision", "Which change pays?", "Decision page: two changes lower the cost by £122,958 a year if every bulk customer agrees to wait."],
+  ["Simulator", "What if our costs differ?", "Simulator page: the new rule is cheaper in all 25 combinations, if every bulk customer agrees to wait."],
+  ["Order list", "What do we order on Monday?", "Order list page: 2,147 products, a stock level of £0.86M instead of £2.88M."],
+  ["Customers", "Whom should we call? The £133,928 in the picture is before credit notes, about £121,000 after.", "Customers page: 72 large customers who went silent, with their usual rhythm."],
+  ["One product", "How does this product sell?", "Product page: weekly demand, buyers and countries of one product."],
+  ["Data quality", "Can the numbers be trusted?", "Data quality page: test results of the latest run."],
+]
+
+[limits]
+title = "What this project does not prove"
+rows = [
+  "Nobody knows yet whether bulk customers would wait. The £123,000 needs all of them to agree.",
+  "Bulk orders were invoiced 17% below the average price. At those prices the saving is £92,000 if everyone waits and £53,000 if half do.",
+  "Margin, holding cost and lead time are assumptions. The Simulator page lets you change all three.",
+  "The saving is measured against a simple rule, not against what the company does today.",
+  "Orders that were never placed because the shelf was empty are not in the file, so real demand may be higher.",
+]
+links_t = "Documents in the repo"
+links = [
+  ["Executive report", "docs/executive_report.md"],
+  ["Decision log", "docs/decision_log.md"],
+  ["Metric definitions", "docs/metric_definitions.md"],
+  ["What the AI got wrong, and how it was caught", "docs/ai_corrections.md"],
+]
+next = "See the ad budget project"

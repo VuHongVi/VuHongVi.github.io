@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vì sao doanh thu mùa lễ tăng gấp đôi? · Vũ Hồng Vị</title>
+<meta name="description" content="Dự án cá nhân trên dữ liệu GA4 công khai của Google. Tách mức tăng 103% thành tỷ lệ mua và lượt truy cập, tìm lỗi tracking, chấm điểm người sắp mua. BigQuery SQL, Python, Power BI.">
+<meta name="theme-color" content="#0D0D0B">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("vv-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.classList.add("js");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#F5F2EA":"#0D0D0B"})();</script>
+<link rel="canonical" href="https://vuhongvi.github.io/mua-le/">
+<link rel="alternate" hreflang="vi" href="https://vuhongvi.github.io/mua-le/">
+<link rel="alternate" hreflang="en" href="https://vuhongvi.github.io/en/holiday-sales/">
+<link rel="alternate" hreflang="x-default" href="https://vuhongvi.github.io/en/holiday-sales/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=Newsreader:ital,opsz,wght@0,36,300;1,36,300&amp;display=swap&amp;text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A3%C2%A9%C2%B0%C2%B1%C2%B7%C3%80%C3%81%C3%82%C3%83%C3%88%C3%89%C3%8A%C3%8C%C3%8D%C3%92%C3%93%C3%94%C3%95%C3%97%C3%99%C3%9A%C3%9D%C3%A0%C3%A1%C3%A2%C3%A3%C3%A8%C3%A9%C3%AA%C3%AC%C3%AD%C3%B2%C3%B3%C3%B4%C3%B5%C3%B9%C3%BA%C3%BD%C4%82%C4%83%C4%90%C4%91%C4%A8%C4%A9%C5%A8%C5%A9%C6%A0%C6%A1%C6%AF%C6%B0%E1%BA%A0%E1%BA%A1%E1%BA%A2%E1%BA%A3%E1%BA%A4%E1%BA%A5%E1%BA%A6%E1%BA%A7%E1%BA%A8%E1%BA%A9%E1%BA%AA%E1%BA%AB%E1%BA%AC%E1%BA%AD%E1%BA%AE%E1%BA%AF%E1%BA%B0%E1%BA%B1%E1%BA%B2%E1%BA%B3%E1%BA%B4%E1%BA%B5%E1%BA%B6%E1%BA%B7%E1%BA%B8%E1%BA%B9%E1%BA%BA%E1%BA%BB%E1%BA%BC%E1%BA%BD%E1%BA%BE%E1%BA%BF%E1%BB%80%E1%BB%81%E1%BB%82%E1%BB%83%E1%BB%84%E1%BB%85%E1%BB%86%E1%BB%87%E1%BB%88%E1%BB%89%E1%BB%8A%E1%BB%8B%E1%BB%8C%E1%BB%8D%E1%BB%8E%E1%BB%8F%E1%BB%90%E1%BB%91%E1%BB%92%E1%BB%93%E1%BB%94%E1%BB%95%E1%BB%96%E1%BB%97%E1%BB%98%E1%BB%99%E1%BB%9A%E1%BB%9B%E1%BB%9C%E1%BB%9D%E1%BB%9E%E1%BB%9F%E1%BB%A0%E1%BB%A1%E1%BB%A2%E1%BB%A3%E1%BB%A4%E1%BB%A5%E1%BB%A6%E1%BB%A7%E1%BB%A8%E1%BB%A9%E1%BB%AA%E1%BB%AB%E1%BB%AC%E1%BB%AD%E1%BB%AE%E1%BB%AF%E1%BB%B0%E1%BB%B1%E1%BB%B2%E1%BB%B3%E1%BB%B4%E1%BB%B5%E1%BB%B6%E1%BB%B7%E1%BB%B8%E1%BB%B9%E2%80%93%E2%80%94%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A2%E2%80%A6%E2%82%AC%E2%86%90%E2%86%91%E2%86%92%E2%86%93%E2%86%97%E2%88%92%E2%89%88%E2%89%A4%E2%89%A5" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=Newsreader:ital,opsz,wght@0,36,300;1,36,300&amp;display=swap&amp;text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A3%C2%A9%C2%B0%C2%B1%C2%B7%C3%80%C3%81%C3%82%C3%83%C3%88%C3%89%C3%8A%C3%8C%C3%8D%C3%92%C3%93%C3%94%C3%95%C3%97%C3%99%C3%9A%C3%9D%C3%A0%C3%A1%C3%A2%C3%A3%C3%A8%C3%A9%C3%AA%C3%AC%C3%AD%C3%B2%C3%B3%C3%B4%C3%B5%C3%B9%C3%BA%C3%BD%C4%82%C4%83%C4%90%C4%91%C4%A8%C4%A9%C5%A8%C5%A9%C6%A0%C6%A1%C6%AF%C6%B0%E1%BA%A0%E1%BA%A1%E1%BA%A2%E1%BA%A3%E1%BA%A4%E1%BA%A5%E1%BA%A6%E1%BA%A7%E1%BA%A8%E1%BA%A9%E1%BA%AA%E1%BA%AB%E1%BA%AC%E1%BA%AD%E1%BA%AE%E1%BA%AF%E1%BA%B0%E1%BA%B1%E1%BA%B2%E1%BA%B3%E1%BA%B4%E1%BA%B5%E1%BA%B6%E1%BA%B7%E1%BA%B8%E1%BA%B9%E1%BA%BA%E1%BA%BB%E1%BA%BC%E1%BA%BD%E1%BA%BE%E1%BA%BF%E1%BB%80%E1%BB%81%E1%BB%82%E1%BB%83%E1%BB%84%E1%BB%85%E1%BB%86%E1%BB%87%E1%BB%88%E1%BB%89%E1%BB%8A%E1%BB%8B%E1%BB%8C%E1%BB%8D%E1%BB%8E%E1%BB%8F%E1%BB%90%E1%BB%91%E1%BB%92%E1%BB%93%E1%BB%94%E1%BB%95%E1%BB%96%E1%BB%97%E1%BB%98%E1%BB%99%E1%BB%9A%E1%BB%9B%E1%BB%9C%E1%BB%9D%E1%BB%9E%E1%BB%9F%E1%BB%A0%E1%BB%A1%E1%BB%A2%E1%BB%A3%E1%BB%A4%E1%BB%A5%E1%BB%A6%E1%BB%A7%E1%BB%A8%E1%BB%A9%E1%BB%AA%E1%BB%AB%E1%BB%AC%E1%BB%AD%E1%BB%AE%E1%BB%AF%E1%BB%B0%E1%BB%B1%E1%BB%B2%E1%BB%B3%E1%BB%B4%E1%BB%B5%E1%BB%B6%E1%BB%B7%E1%BB%B8%E1%BB%B9%E2%80%93%E2%80%94%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A2%E2%80%A6%E2%82%AC%E2%86%90%E2%86%91%E2%86%92%E2%86%93%E2%86%97%E2%88%92%E2%89%88%E2%89%A4%E2%89%A5"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=3a3c310c">
+<link rel="stylesheet" href="/assets/project.css?v=0e52626e">
+<script defer src="/assets/site.js?v=0097a32c"></script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vuhongvi.github.io/mua-le/">
+<meta property="og:title" content="Vì sao doanh thu mùa lễ tăng gấp đôi? · Vũ Hồng Vị">
+<meta property="og:description" content="Dự án cá nhân trên dữ liệu GA4 công khai của Google. Tách mức tăng 103% thành tỷ lệ mua và lượt truy cập, tìm lỗi tracking, chấm điểm người sắp mua. BigQuery SQL, Python, Power BI.">
+<meta property="og:image" content="https://vuhongvi.github.io/img/og-vi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="deep">
+<a class="skip" href="#main">Bỏ qua phần đầu trang</a>
+<header class="top"><div class="wrap">
+ <a class="logo" href="/">Vũ Hồng Vị</a>
+ <div class="panel" id="panel">
+  <nav class="nav" aria-label="Các phần của trang"><a href="#story">Phân tích</a><a href="#do">Đề xuất</a><a href="#code">SQL</a><a href="#report">Báo cáo</a></nav>
+  <div class="prow"><a class="lng" href="/en/holiday-sales/" hreflang="en" lang="en">English</a>
+  <button type="button" class="thm" aria-label="Đổi chế độ sáng hoặc tối" title="Đổi chế độ sáng hoặc tối"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button></div>
+ </div>
+ <a class="btn pri" href="/Vu_Hong_Vi_CV.pdf" download>Tải CV</a>
+ <button type="button" class="mbtn" aria-expanded="false" aria-controls="panel">Mục lục</button>
+</div></header>
+<main id="main">
+<section class="p-head wrap" aria-labelledby="page-t">
+ <a class="lk back" href="/#ga4"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>Trang chính</a>
+ <p class="kick">Dự án cá nhân, dữ liệu công khai</p>
+ <h1 id="page-t">Doanh thu mùa lễ tăng gấp đôi nhờ đâu, và nên nhắc ai mua tiếp?</h1>
+ <p class="lede">Trả lời ngắn: doanh thu mỗi ngày tăng 103% so với trước mùa lễ. 53% phần tăng đến từ tỷ lệ mua, 44% từ lượt truy cập. Vì vậy mùa sau nên chuẩn bị cả ưu đãi và khâu thanh toán, không chỉ quảng cáo. Sau lễ, liên hệ 20% người dùng có điểm cao nhất là gặp được 89% người sắp mua.</p>
+ <div class="go"><a class="btn pri" href="https://github.com/VuHongVi/ga4-ecommerce-analytics" target="_blank" rel="noopener">Mã nguồn trên GitHub</a><a class="btn" href="https://github.com/VuHongVi/ga4-ecommerce-analytics/raw/main/reports/GA4Shop_PowerBI_report.pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>Báo cáo Power BI (PDF)</a></div>
+ <dl class="nums kinds"><div><dt>+103%</dt><dd><b>Số đo từ dữ liệu</b>doanh thu mỗi ngày, mùa lễ so với trước lễ</dd></div><div><dt>89%</dt><dd><b>Số đo trên tuần kiểm tra</b>người sắp mua nằm trong 20% người dùng có điểm cao nhất</dd></div><div><dt>+125</dt><dd><b>Ước tính, chưa ai thử</b>người mua trong một quý, nếu tỷ lệ mua sau khi bỏ giỏ tăng được 1 điểm</dd></div></dl>
+ <dl class="facts"><div><dt>Người dùng</dt><dd>Đội marketing và CRM của một cửa hàng online</dd></div><div><dt>Dữ liệu</dt><dd>Google Merchandise Store, 11/2020 đến 1/2021: 270.154 người dùng, 5.357 đơn. Google đã làm mờ dữ liệu.</dd></div><div><dt>Công cụ</dt><dd>BigQuery SQL, Python, Power BI, GitHub Actions</dd></div><div><dt>Cách làm</dt><dd>Tôi làm một mình, có dùng AI để viết mã và kiểm thử</dd></div></dl>
+</section>
+
+<section class="sec wrap" id="story" aria-labelledby="story-t">
+ <h2 id="story-t">Từ câu hỏi đến đề xuất</h2>
+<div class="stp"><div><h3>Người vào xem mua nhiều hơn hẳn</h3><div class="in"><p>Doanh thu bằng lượt truy cập nhân tỷ lệ mua nhân giá trị đơn. Tôi tách mức tăng theo ba phần đó.</p><p><strong>Tỷ lệ mua đóng góp 53%, lượt truy cập 44%</strong>, giá trị đơn chỉ 2%. Sau ngày 20/12, hạn giao hàng trước Giáng sinh, tỷ lệ mua tụt xuống thấp hơn cả trước lễ.</p><p>Dữ liệu cho biết phần nào tăng, chưa cho biết vì sao khách mua nhiều hơn.</p></div></div><figure class="fig"><figcaption>Tỷ lệ phiên có đơn hàng</figcaption><div class="ph"><div class="pcol"><span class="pb"><i class="n" style="height:65.9%"><b>1,28%</b></i></span><em>Trước lễ<br>1–22/11</em></div><div class="pd2 o">+44%</div><div class="pcol"><span class="pb"><i class="o" style="height:95.0%"><b>1,85%</b></i></span><em>Mùa lễ<br>23/11–20/12</em></div><div class="pd2 x">−51%</div><div class="pcol"><span class="pb"><i class="n" style="height:46.8%"><b>0,91%</b></i></span><em>Sau lễ<br>21/12–25/1</em></div></div><p class="fig-n">Mùa lễ hơn trước lễ 0,57 điểm, khoảng tin cậy 95%: 0,46 đến 0,68.</p></figure></div>
+<div class="stp"><div><h3>Khách rời đi nhiều nhất trước khi thêm vào giỏ</h3><div class="in"><p>Chỉ <strong>17%</strong> phiên xem sản phẩm có thêm vào giỏ. Đây là bước yếu nhất sau khi khách đã xem hàng.</p><p>12.545 người đã thêm vào giỏ, nhưng chỉ 21% mua trong 7 ngày. Nhóm này đáng nhắc trước. Điện thoại và máy tính chênh nhau 0,08 điểm, nên tôi không coi thiết bị là vấn đề.</p></div></div><figure class="fig"><figcaption>Tỷ lệ phiên đi tiếp từ bước trước</figcaption><ol class="chn"><li><b>21%</b><span class="cbar"><i class="o" style="width:21.4%"></i></span><span class="ct">phiên có xem sản phẩm</span></li><li><b>17%</b><span class="cbar"><i class="x" style="width:16.7%"></i></span><span class="ct">xem xong thì thêm vào giỏ</span></li><li><b>34%</b><span class="cbar"><i class="o" style="width:34.3%"></i></span><span class="ct">có giỏ thì bắt đầu thanh toán</span></li><li><b>52%</b><span class="cbar"><i class="o" style="width:52.3%"></i></span><span class="ct">bắt đầu thanh toán thì mua</span></li></ol><p class="fig-n">52% phiên mua hàng không ghi được bước thanh toán, nên các tỷ lệ này là mức thấp nhất.</p></figure></div>
+<div class="stp"><div><h3>Tracking hỏng, chưa nên chia tiền theo kênh</h3><div class="in"><p>Tên miền của chính cửa hàng bị ghi là nguồn giới thiệu và nhận <strong>32% doanh thu</strong>. 26% phiên không có nguồn nào.</p><p>Khi trả phần giới thiệu nội bộ về đúng kênh trước đó, Organic Search nhận 42% đơn đầu tiên, thay vì 35%. Sửa lỗi này phải làm trước mọi quyết định về ngân sách kênh.</p></div></div><figure class="fig"><figcaption>Ba lỗi lớn nhất trong dữ liệu</figcaption><ol class="chn"><li><b>32%</b><span class="cbar"><i class="x" style="width:32.0%"></i></span><span class="ct">doanh thu bị ghi cho tên miền của chính cửa hàng</span></li><li><b>26%</b><span class="cbar"><i class="x" style="width:26.0%"></i></span><span class="ct">phiên không có nguồn</span></li><li><b>82%</b><span class="cbar"><i class="x" style="width:82.0%"></i></span><span class="ct">đơn từ 26/1/2021 bị ghi doanh thu bằng 0, nên tôi chỉ tính doanh thu đến 25/1</span></li></ol></figure></div>
+<div class="stp"><div><h3>Mô hình chỉ hơn quy tắc đơn giản khi liên hệ đủ rộng</h3><div class="in"><p>Tôi chấm điểm từng người theo hành vi 28 ngày gần nhất, rồi thử trên các tuần tháng 1 mà mô hình chưa thấy.</p><p>Ở nhóm 20% điểm cao nhất, mô hình tìm được 89% người sắp mua, quy tắc viết tay được 77%. Chênh <strong>12 điểm</strong>, khoảng tin cậy 8 đến 17.</p><p><strong>Nếu chỉ liên hệ 10% thì dùng quy tắc</strong>: đơn giản hơn mà không kém rõ rệt.</p></div></div><figure class="fig"><figcaption>Phần người sắp mua tìm được, theo tỷ lệ người dùng được liên hệ</figcaption><p class="gk"><span class="o">Mô hình</span><span class="n">Quy tắc viết tay</span><span class="r">Chọn ngẫu nhiên</span></p><div class="gn"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="v" d="M20 10.7V100"/><path class="r" d="M0 100L100 0"/><polyline class="n" points="0,100.0 10,25.0 20,22.8 30,20.9 40,17.3 50,14.0 60,11.5 70,7.4 80,4.9 90,1.6 100,0.0"/><polyline class="o" points="0,100.0 10,25.8 20,10.7 30,5.8 40,3.8 50,3.0 60,1.6 70,1.1 80,0.8 90,0.5 100,0.0"/></svg><span class="dot o" style="left:20%;top:10.700000000000003%"></span><b class="gv o" style="left:20%;top:10.700000000000003%">89%</b><span class="dot n" style="left:20%;top:22.799999999999997%"></span><b class="gv n" style="left:20%;top:22.799999999999997%">77%</b><span class="gx" style="left:0%">0%</span><span class="gx" style="left:20%">20%</span><span class="gx" style="left:50%">50%</span><span class="gx" style="left:80%">80%</span><span class="gx" style="left:100%">100%</span></div><p class="fig-n">Tuần kiểm tra chỉ có 267 người mua. Điểm dùng để xếp hạng, không phải xác suất mua.</p></figure></div>
+</section>
+
+<section class="sec wrap" id="do" aria-labelledby="do-t">
+ <h2 id="do-t">Tôi đề xuất làm gì</h2>
+ <p class="lede">Chưa ai chạy các thử nghiệm này.</p>
+ <table class="t3"><thead><tr><th scope="col">Việc nên làm</th><th scope="col">Dựa vào</th><th scope="col">Cách kiểm chứng</th></tr></thead><tbody><tr><td>Sửa nguồn giới thiệu và phiên thiếu nguồn</td><td data-h="Dựa vào">32% doanh thu đang ghi sai kênh</td><td data-h="Cách kiểm chứng">Thêm tên miền của cửa hàng vào danh sách loại trừ trong GA4, một tuần sau chạy lại kiểm thử dữ liệu</td></tr><tr><td>Nhắc khách bỏ giỏ trong 24 giờ</td><td data-h="Dựa vào">Mỗi điểm tăng thêm là 125 người mua, khoảng 8.300 USD mỗi quý</td><td data-h="Cách kiểm chứng">A/B test có nhóm không nhắc. Cần 6.777 người mỗi nhóm, khoảng 14 tuần, để thấy mức tăng 2 điểm</td></tr><tr><td>Chấm điểm hằng tuần, chỉ quảng cáo lại cho nhóm 20%</td><td data-h="Dựa vào">Liên hệ 17.625 người thay vì 88.126</td><td data-h="Cách kiểm chứng">Giữ lại ngẫu nhiên 10% trong nhóm để đo số đơn thật sự tăng thêm</td></tr><tr><td>Chuẩn bị mùa lễ sau quanh tỷ lệ mua</td><td data-h="Dựa vào">53% phần tăng đến từ tỷ lệ mua</td><td data-h="Cách kiểm chứng">So tỷ lệ mua từng tuần với mùa lễ này, bắt đầu từ tháng 11</td></tr></tbody></table>
+</section>
+
+<section class="sec wrap" id="why" aria-labelledby="why-t">
+ <h2 id="why-t">Vì sao tôi chọn cách này</h2>
+ <table class="t3"><thead><tr><th scope="col">Tôi chọn</th><th scope="col">Thay vì</th><th scope="col">Lý do</th></tr></thead><tbody><tr><td>Phễu theo đúng thứ tự</td><td data-h="Thay vì">Đếm riêng từng sự kiện</td><td data-h="Lý do">Một bước chỉ được tính khi xảy ra sau bước trước trong cùng một phiên.</td></tr><tr><td>Chia dữ liệu theo thời gian</td><td data-h="Thay vì">Chia ngẫu nhiên</td><td data-h="Lý do">Mô hình phải đoán tuần chưa xảy ra. Chia ngẫu nhiên thì nó thấy trước tương lai.</td></tr><tr><td>Chọn mô hình ở tuần 20/12, chấm ở tháng 1</td><td data-h="Thay vì">Chọn và chấm trên cùng tuần</td><td data-h="Lý do">Bản nháp đầu làm cách thứ hai. Tôi tách ra để điểm không bị đẹp hơn thực tế.</td></tr><tr><td>So với một quy tắc viết tay</td><td data-h="Thay vì">Chỉ báo điểm của mô hình</td><td data-h="Lý do">Nếu quy tắc đơn giản đã đủ tốt thì không cần mô hình.</td></tr></tbody></table>
+</section>
+
+<section class="sec wrap" id="code" aria-labelledby="code-t">
+ <h2 id="code-t">Phễu trong BigQuery</h2>
+ <p class="lede">Trích từ bước dựng bảng phiên. Mỗi cờ chỉ bật khi các bước xảy ra đúng thứ tự.</p>
+ <pre class="src" tabindex="0" role="region" aria-labelledby="code-t"><code>-- the first time each step happens in a session
+MIN(IF(event_name = &#x27;view_item&#x27;,      event_timestamp, NULL)) AS t_view_item,
+MIN(IF(event_name = &#x27;add_to_cart&#x27;,    event_timestamp, NULL)) AS t_add_to_cart,
+MIN(IF(event_name = &#x27;begin_checkout&#x27;, event_timestamp, NULL)) AS t_begin_checkout,
+-- …
+
+-- ordered funnel flags
+a.t_view_item IS NOT NULL AS f_view_item,
+a.t_view_item IS NOT NULL AND a.t_add_to_cart &gt; a.t_view_item AS f_add_to_cart,
+a.t_view_item IS NOT NULL AND a.t_add_to_cart &gt; a.t_view_item
+  AND a.t_begin_checkout &gt; a.t_add_to_cart AS f_begin_checkout,</code></pre>
+ <a class="lk" href="https://github.com/VuHongVi/ga4-ecommerce-analytics/blob/main/sql/04_int_sessions.sql" target="_blank" rel="noopener">Xem cả file SQL</a>
+</section>
+
+<section class="sec wrap" id="report" aria-labelledby="report-t">
+ <h2 id="report-t">Báo cáo Power BI</h2>
+ <p class="lede">Sáu trong mười trang, viết bằng tiếng Anh. Bấm vào ảnh để xem cỡ lớn.</p>
+ <ul class="pg"><li><a href="/img/ga4-funnel-1600.webp"><img src="/img/ga4-funnel-720.webp" width="1600" height="900" alt="Trang Phễu: 21,4% phiên xem sản phẩm, 3,6% thêm vào giỏ đúng thứ tự." loading="lazy" decoding="async"><b>Phễu</b><span>Khách rời đi ở bước nào?</span></a></li><li><a href="/img/ga4-channels-1600.webp"><img src="/img/ga4-channels-720.webp" width="1600" height="900" alt="Trang Kênh: tên miền của cửa hàng nhận 32,2% doanh thu." loading="lazy" decoding="async"><b>Kênh</b><span>Kênh nào được ghi công sai?</span></a></li><li><a href="/img/ga4-attribution-1600.webp"><img src="/img/ga4-attribution-720.webp" width="1600" height="900" alt="Trang Ghi công: Organic Search nhận 42% đơn đầu tiên sau khi sửa." loading="lazy" decoding="async"><b>Ghi công</b><span>Sửa lỗi xong thì kênh nào tăng?</span></a></li><li><a href="/img/ga4-propensity-1600.webp"><img src="/img/ga4-propensity-720.webp" width="1600" height="900" alt="Trang Người sắp mua: 20% người dùng điểm cao nhất chứa 89% người mua." loading="lazy" decoding="async"><b>Người sắp mua</b><span>Nên liên hệ ai?</span></a></li><li><a href="/img/ga4-customers-1600.webp"><img src="/img/ga4-customers-720.webp" width="1600" height="900" alt="Trang Khách hàng: 2,7% người dùng có tương tác mang 70% doanh thu." loading="lazy" decoding="async"><b>Khách hàng</b><span>Ai mang doanh thu, ai quay lại?</span></a></li><li><a href="/img/ga4-quality-1600.webp"><img src="/img/ga4-quality-720.webp" width="1600" height="900" alt="Trang Chất lượng dữ liệu: 12 kiểm thử đạt, 3 cảnh báo có ghi lý do." loading="lazy" decoding="async"><b>Chất lượng dữ liệu</b><span>Số liệu có đáng tin không?</span></a></li></ul>
+</section>
+
+<section class="sec wrap" id="limits" aria-labelledby="limits-t">
+ <h2 id="limits-t">Điều dự án chưa chứng minh được</h2>
+ <div class="two"><ul class="lim"><li>Google đã làm mờ dữ liệu và đổi doanh thu. Kết quả nói về bộ mẫu này, không nói về việc kinh doanh của Google.</li><li>Không có chi phí quảng cáo, nên không tính được lợi nhuận trên quảng cáo.</li><li>Chỉ có ba tháng và một mùa lễ.</li><li>Điểm cao nghĩa là người đó dễ mua, chưa chắc tin nhắn khiến họ mua. Phải có nhóm đối chứng mới biết.</li></ul>
+ <div><h3>Tài liệu trong repo (tiếng Anh)</h3><ul class="lk-l"><li><a class="lk" href="https://github.com/VuHongVi/ga4-ecommerce-analytics/blob/main/docs/01_business_requirements.md" target="_blank" rel="noopener">Yêu cầu và định nghĩa chỉ số</a></li><li><a class="lk" href="https://github.com/VuHongVi/ga4-ecommerce-analytics/blob/main/docs/02_data_model.md" target="_blank" rel="noopener">Mô hình dữ liệu</a></li><li><a class="lk" href="https://github.com/VuHongVi/ga4-ecommerce-analytics/blob/main/docs/03_model_card.md" target="_blank" rel="noopener">Mô tả mô hình dự đoán</a></li><li><a class="lk" href="https://github.com/VuHongVi/ga4-ecommerce-analytics/blob/main/docs/ai_corrections.md" target="_blank" rel="noopener">AI đã sai gì, phát hiện thế nào</a></li></ul></div></div>
+ <div class="go"><a class="btn pri" href="/ton-kho/">Xem dự án tồn kho</a><a class="lk" href="/#contact">Liên hệ</a></div>
+</section>
+</main>
+<footer><div class="wrap"><p>Số của dự án lấy từ bộ dữ liệu công khai, nguồn ghi trong từng repo. Dashboard mẫu dùng dữ liệu minh họa. Số ở công ty chỉ là tỷ lệ hoặc mức thay đổi.</p><p>© 2026 Vũ Hồng Vị</p></div></footer>
+</body>
+</html>

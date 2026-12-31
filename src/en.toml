@@ -30,6 +30,9 @@ q = "Question"
 a = "Answer"
 data = "Data"
 limit = "Limits"
+back = "Main page"
+kinds = "Type of figure"
+case = "See the full version"
 foot = "Project numbers come from public datasets; each repo names its source. The sample dashboard uses made-up data. Numbers from my job are rates or changes only."
 pdf = "Power BI report (PDF)"
 
@@ -39,6 +42,8 @@ pitch = "I analyse marketing and sales data: I find where leads and orders are l
 tools_label = "Tools"
 tools = "SQL (Athena, SQL Server, BigQuery), Power BI (DAX), Superset, Python, Excel"
 cta_cv = "Download CV (PDF)"
+cta_proj = "See projects"
+cta_web = "View CV online"
 cta_work = "See my work"
 nums = [
   ["29%", "lower cost per lead after <a href=\"#exp\">my proposals</a> were put in place"],
@@ -182,6 +187,7 @@ title = "What doubled holiday revenue?"
 tags = "BigQuery SQL, Python, Power BI (10 pages)"
 a = "Revenue per day rose 103%: 53% of that came from conversion, 44% from traffic. I propose a reminder within 24 hours of an abandoned cart, and remarketing only to the top 20% of users by score. That group holds 89% of upcoming buyers; a hand-written rule finds 77% (a gap of 12 points, 95% interval 8 to 17). At the top 10%, the rule does as well as the model."
 data = "Google Merchandise Store, Nov 2020 to Jan 2021: 270,154 users, 5,357 orders. Google has obfuscated the data."
+kinds = "Measured: the 103% rise, the 53% and 44% shares, the tracking faults. Tested on January weeks: 89% and 77%."
 limit = "Revenue stops being recorded on 26 Jan 2021 and 26% of sessions have no source, so read the channel part as a guide only."
 [[side.list]]
 id = "stock"
@@ -193,6 +199,7 @@ title = "How much stock should a wholesaler hold?"
 tags = "SQL and dbt, Python, Power BI (6 pages)"
 a = "Change the ordering rule in two places: follow last year's season, and give large bulk orders a delivery date. It costs about £123,000 less a year (28%) if every bulk customer agrees to wait, £55,000 if half do. Ten customers place 65% of the bulk orders, so ask them first."
 data = "UK gift wholesaler, 5,100 products, orders from Dec 2009 to Dec 2011."
+kinds = "Measured: ten customers place 65%. Model estimate: every cost saving. Assumption: margin, holding cost and lead time."
 limit = "Assumes a 40% margin, a 25% yearly holding cost and a 4-week lead time. Bulk orders were invoiced 17% below the average price; at those prices the saving is £92,000 and £53,000. It replays past orders; it is not a measured result."
 
 [ab]
