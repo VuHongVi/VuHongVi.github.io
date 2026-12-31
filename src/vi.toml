@@ -61,8 +61,8 @@ field = "Giáo dục và đào tạo, Hà Nội"
 portrait = "Ảnh chân dung Vũ Hồng Vị"
 bio = "Tôi phụ trách dữ liệu marketing và bán hàng, báo cáo cho CDO và Phó Tổng Giám đốc. Việc của tôi bắt đầu từ câu hỏi của từng phòng, qua phần lấy và đối soát dữ liệu, tới dashboard và đề xuất."
 results = [
-  ["−29%", "chi phí mỗi lead, sau khi các đề xuất của tôi được áp dụng: chấm điểm lead nóng, ấm, lạnh; chuyển từ Lead Form sang Messenger và landing page; có tư vấn trực giờ cao điểm."],
-  ["+1,3 điểm", "tỷ lệ chốt, tức tăng khoảng 50%, sau khi công ty phân loại lead theo cách tôi đề xuất và có tổng đài gọi. So 7 chiến dịch trước với 3 chiến dịch sau. Nguồn lead cũng đổi nên tôi chưa kết luận nguyên nhân."],
+  ["−29%", "chi phí mỗi lead, sau khi các đề xuất của tôi được áp dụng: ma trận nội dung dựng từ phân tích lead; chấm điểm lead nóng, ấm, lạnh; chuyển từ Lead Form sang Messenger và landing page; có tư vấn trực giờ cao điểm."],
+  ["+1,3 điểm", "tỷ lệ chốt, tức tăng khoảng 50%, sau khi công ty phân loại lead theo cách tôi đề xuất và có tổng đài gọi, mục tiêu là gọi trong 15 phút. So 7 chiến dịch trước với 3 chiến dịch sau. Nguồn lead cũng đổi nên tôi chưa kết luận nguyên nhân."],
   ["1 ngày còn 2 giờ", "để làm một kỳ báo cáo, nhờ thay việc gộp Excel thủ công bằng Power Query và SQL, nạp dữ liệu tăng dần bằng Python và n8n."],
   ["99%", "đơn hàng khớp được với lead. Tôi gộp lead, đơn, cuộc gọi và hoạt động học viên từ ERP, CRM, data lake (Athena) và Excel vào một mô hình."],
   ["12", "dashboard Superset đang chạy, cùng một dashboard Power BI cho lãnh đạo (4 bảng fact, khoảng 400 measure DAX) theo dõi mục tiêu tới từng nhân viên."],

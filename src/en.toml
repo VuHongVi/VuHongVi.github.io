@@ -61,8 +61,8 @@ field = "Education and training, Hanoi"
 portrait = "Portrait of Vu Hong Vi"
 bio = "I own the marketing and sales data and report to the CDO and the Deputy CEO. My work starts with a question from a team, goes through collecting and reconciling the data, and ends with a dashboard and a proposal."
 results = [
-  ["−29%", "cost per lead after my proposals were put in place: hot, warm and cold lead scoring; Messenger and landing pages instead of Lead Forms; advisers on duty at peak hours."],
-  ["+1.3 points", "close rate, up about 50%, after the company graded leads the way I proposed and a call centre took over the calls. It compares 7 campaigns before with 3 after. Lead sources changed too, so I do not claim a cause."],
+  ["−29%", "cost per lead after my proposals were put in place: a content matrix built from lead analysis; hot, warm and cold lead scoring; Messenger and landing pages instead of Lead Forms; advisers on duty at peak hours."],
+  ["+1.3 points", "close rate, up about 50%, after the company graded leads the way I proposed and a call centre took over the calls, aiming to ring within 15 minutes. It compares 7 campaigns before with 3 after. Lead sources changed too, so I do not claim a cause."],
   ["1 day to 2 hours", "to prepare one round of reports, by replacing manual Excel work with Power Query and SQL, and loading data incrementally with Python and n8n."],
   ["99%", "of orders matched to a lead. I joined leads, orders, calls and learner activity from the ERP, the CRM, the data lake (Athena) and Excel in one model."],
   ["12", "live Superset dashboards, plus a Power BI dashboard for leadership (4 fact tables, about 400 DAX measures) that tracks targets down to each staff member."],
