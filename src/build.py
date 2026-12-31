@@ -101,7 +101,8 @@ def head(t, lang, path, alt, title, desc, og, scripts=(), styles=(), extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{escape(FONTS)}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{escape(FONTS)}"></noscript>
-{css}{js}<meta property="og:type" content="website">
+{css}{js}<meta name="google-site-verification" content="SEyEmX_DDCWb8HV4CLapgBtA_8ZwqJhS6a70C5HaIgI">
+<meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
