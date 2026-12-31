@@ -43,7 +43,7 @@ cta_work = "See my work"
 nums = [
   ["29%", "lower cost per lead after my proposals were put in place"],
   ["12", "Superset dashboards I built, all live"],
-  ["1 day to 2 hours", "to prepare one round of reports"],
+  ["1 day to 2 hours", "to prepare one round of reports, with Power Query, SQL and Python instead of manual Excel work"],
 ]
 slides = [
   ["decision", "#project", "Ad budget for 90 shops", "Decision page of the Power BI report on ad budgets: how much money to move, the expected gain and its 95% interval."],
@@ -63,10 +63,8 @@ bio = "I own the marketing and sales data and report to the CDO and the Deputy C
 results = [
   ["−29%", "cost per lead after my proposals were put in place: a content matrix built from lead analysis; hot, warm and cold lead scoring; Messenger and landing pages instead of Lead Forms; advisers on duty at peak hours."],
   ["+1.3 points", "close rate, up about 50%, after the company graded leads the way I proposed and a call centre took over the calls, aiming to ring within 15 minutes. It compares 7 campaigns before with 3 after. Lead sources changed too, so I do not claim a cause."],
-  ["1 day to 2 hours", "to prepare one round of reports, by replacing manual Excel work with Power Query and SQL, and loading data incrementally with Python and n8n."],
   ["99%", "of orders matched to a lead. I joined leads, orders, calls and learner activity from the ERP, the CRM, the data lake (Athena) and Excel in one model."],
-  ["12", "live Superset dashboards, plus a Power BI dashboard for leadership (4 fact tables, about 400 DAX measures) that tracks targets down to each staff member."],
-  ["1 definition", "for each KPI, agreed with Marketing, Sales and Accounting. I wrote the ERP dashboard requirements and a guide for each team."],
+  ["1 definition", "for each KPI, agreed with Marketing, Sales and Accounting. The KPIs run in one Power BI dashboard for leadership, which tracks targets down to each staff member."],
 ]
 
 [cases]
@@ -82,7 +80,7 @@ num = "+7.2 points"
 num_note = "first 5 days after the fix"
 chart = "phase"
 cap = "New customers who talk over 30 seconds on the first call"
-how = "To find the cause I took every answered call, not only new customers. The overall rate fell <b>19.4 points</b>. Calling more first-time contacts (from 54% to 80% of calls) explains about 5.7 of them. First-time contacts who heard the greeting fell 17.5 points, but returning customers who skipped it also fell 6.1. So the greeting accounts for roughly <b>40–60%</b> of the overall drop, depending on whether that shared part is taken out."
+how = "To find the cause I took every answered call, not only new customers. The overall rate fell <b>19.4 points</b>. Calling more first-time contacts (from 54% to 80% of calls) explains about 5.7 of them. A first-time contact is someone who never talked for over 30 seconds; only they hear the greeting. That group fell 17.5 points, but returning customers who skipped it also fell 6.1. So the greeting accounts for roughly <b>40–60%</b> of the overall drop, depending on whether that shared part is taken out."
 do = "Cut the greeting to 3–4 seconds and run a 3-week A/B test."
 result = "The company cut the greeting by half. The first 5 days won back 7.2 points."
 state = "Before and after, no A/B test. It needs at least 4 weeks to conclude."
@@ -106,7 +104,7 @@ num = "62%"
 num_note = "of leads arrive after hours"
 chart = "chain"
 cap = "Three pieces of evidence"
-how = ""
+how = "I measured 3 campaigns. Of the leads with a call on the switchboard, only <b>1.6%</b> were called within 15 minutes and 5.9% within an hour. 77% of leads have no switchboard call at all, so I proposed routing every call through it to make the wait measurable."
 do = "An evening shift, automatic after-hours messages, and overnight leads called first thing in the morning."
 result = "Leadership adopted a reminder when a lead waits over 15 minutes."
 state = "No before-and-after measure yet."
@@ -127,7 +125,7 @@ state = "Checked on past data. No results from the new pages yet."
 phase = ["No greeting", "Greeting on", "Short greeting"]
 points = "points"
 slope = ["Cost per new lead <b>+62%</b>", "Purchase rate <b>2.5% to 3.0%</b>", "Total leads <b>−49%</b>"]
-chain = ["of leads arrive outside working hours, 26% between 7 and 11 pm", "of repeat sign-ups come within an hour: people are waiting", "of leads reach a staff member within 10 seconds: the delay is the call"]
+chain = ["of leads arrive outside working hours, 26% between 7 and 11 pm", "of repeat sign-ups come within an hour: people may be waiting", "of leads reach a staff member within 10 seconds: assignment is not slow"]
 share = ["Leads", "Buyers"]
 
 [before]
@@ -196,7 +194,7 @@ data = "UK gift wholesaler, 5,100 products, orders from Dec 2009 to Dec 2011."
 limit = "Assumes a 40% margin, a 25% yearly holding cost and a 4-week lead time. Bulk orders were invoiced 17% below the average price; at those prices the saving is £92,000 and £53,000. It replays past orders; it is not a measured result."
 
 [ab]
-text = "I also analysed a real A/B test on 90,189 players: moving the first gate from level 30 to level 40 lowers day-7 retention by 0.82 points, so it should stay at level 30."
+text = "I also analysed a real A/B test on 90,189 players: moving the first gate from level 30 to level 40 lowers day-7 retention by 0.82 points, so it should stay at level 30. The two groups differ in size by more than chance (p = 0.009), so I would check how players were assigned before the final call."
 link = "See the A/B test"
 rest = "Other projects on GitHub"
 
@@ -215,7 +213,7 @@ skills = [
   ["Power BI", "A leadership model with 4 fact tables and about 400 measures. Two personal reports are stored as text (PBIP), so every measure can be read.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/powerbi", "See the PBIP files"],
   ["Superset", "12 live dashboards at work.", "", ""],
   ["Python", "API loads, reconciliation, models and automated tests.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/src", "See the Python code"],
-  ["Statistics", "Confidence intervals, A/B tests, planning how small an effect a test can see.", "https://github.com/VuHongVi/cookie-cats-ab-test", "See the A/B test"],
+  ["Statistics", "Confidence intervals, A/B tests, planning the sample size a test needs.", "https://github.com/VuHongVi/cookie-cats-ab-test", "See the A/B test"],
   ["Excel", "Reconciliation workbooks, Power Query, VBA macros.", "", ""],
 ]
 ai_t = "How I use AI"
@@ -224,9 +222,9 @@ ai = "I use AI to write code, tests and text, including in the two largest proje
 [edu]
 title = "Education"
 rows = [
-  ["Sep 2026 to Mar 2028 (expected)", "University of Transport and Communications", "BSc Information Technology, articulation programme"],
+  ["Sep 2026 to Mar 2028 (expected)", "University of Transport and Communications", "BSc Information Technology, top-up degree after college"],
   ["2023 to 2025", "FPT Polytechnic College", "Data Processing, GPA 3.9/4.0"],
-  ["2017 to 2022", "National Economics University", "Information Technology"],
+  ["2017 to 2022", "National Economics University", "Studied Information Technology"],
 ]
 
 [contact]

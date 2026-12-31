@@ -136,7 +136,7 @@ def footer(t):
 """
 
 
-CROPS = {"decision": (804, 506), "ga4": (773, 486), "clv": (814, 540)}  # one readable chart of the page
+CROPS = {"decision": (990, 619), "ga4": (773, 486), "clv": (814, 540)}  # one readable chart of the page
 
 
 def crop(name, alt):

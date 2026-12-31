@@ -104,6 +104,8 @@ html:not(.js) .thm{display:none}
 .track::-webkit-scrollbar{display:none}
 .track li{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .track a{display:block;background:var(--bg2)}
+.nb{white-space:nowrap}
+@media(max-width:600px){.ans .pic{display:none}}
 .track img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .shots-b{display:flex;align-items:center;gap:6px;margin-top:20px}
 .shots-b p{margin:0 auto 0 0;font-size:var(--t2);line-height:1.4;color:var(--ink)}

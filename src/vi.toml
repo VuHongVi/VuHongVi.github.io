@@ -43,7 +43,7 @@ cta_work = "Xem việc tôi làm"
 nums = [
   ["29%", "chi phí mỗi lead giảm, sau khi các đề xuất của tôi được áp dụng"],
   ["12", "dashboard Superset tôi dựng, đang chạy"],
-  ["1 ngày còn 2 giờ", "thời gian làm một kỳ báo cáo"],
+  ["1 ngày còn 2 giờ", "làm một kỳ báo cáo, nhờ thay việc gộp Excel bằng Power Query, SQL và Python"],
 ]
 slides = [
   ["decision", "#project", "Ngân sách quảng cáo cho 90 cửa hàng", "Trang Quyết định của báo cáo Power BI về ngân sách quảng cáo: số tiền nên chuyển, lợi ích dự kiến và khoảng tin cậy 95%."],
@@ -63,10 +63,8 @@ bio = "Tôi phụ trách dữ liệu marketing và bán hàng, báo cáo cho CDO
 results = [
   ["−29%", "chi phí mỗi lead, sau khi các đề xuất của tôi được áp dụng: ma trận nội dung dựng từ phân tích lead; chấm điểm lead nóng, ấm, lạnh; chuyển từ Lead Form sang Messenger và landing page; có tư vấn trực giờ cao điểm."],
   ["+1,3 điểm", "tỷ lệ chốt, tức tăng khoảng 50%, sau khi công ty phân loại lead theo cách tôi đề xuất và có tổng đài gọi, mục tiêu là gọi trong 15 phút. So 7 chiến dịch trước với 3 chiến dịch sau. Nguồn lead cũng đổi nên tôi chưa kết luận nguyên nhân."],
-  ["1 ngày còn 2 giờ", "để làm một kỳ báo cáo, nhờ thay việc gộp Excel thủ công bằng Power Query và SQL, nạp dữ liệu tăng dần bằng Python và n8n."],
   ["99%", "đơn hàng khớp được với lead. Tôi gộp lead, đơn, cuộc gọi và hoạt động học viên từ ERP, CRM, data lake (Athena) và Excel vào một mô hình."],
-  ["12", "dashboard Superset đang chạy, cùng một dashboard Power BI cho lãnh đạo (4 bảng fact, khoảng 400 measure DAX) theo dõi mục tiêu tới từng nhân viên."],
-  ["1 định nghĩa", "cho mỗi KPI, thống nhất với Marketing, Sales và Kế toán. Tôi viết yêu cầu dashboard ERP và hướng dẫn sử dụng cho từng phòng."],
+  ["1 định nghĩa", "cho mỗi KPI, thống nhất với Marketing, Sales và Kế toán. Các KPI này chạy trong một dashboard Power BI cho lãnh đạo, theo dõi mục tiêu tới từng nhân viên."],
 ]
 
 [cases]
@@ -82,7 +80,7 @@ num = "+7,2 điểm"
 num_note = "5 ngày đầu sau khi sửa"
 chart = "phase"
 cap = "Khách mới nói quá 30 giây ở lần gọi đầu"
-how = "Để tìm nguyên nhân, tôi xét mọi cuộc bắt máy, không chỉ khách mới. Tỷ lệ chung giảm <b>19,4 điểm</b>. Gọi nhiều khách lạ hơn (từ 54% lên 80% số cuộc) giải thích khoảng 5,7 điểm. Khách lạ nghe lời chào giảm 17,5 điểm, còn khách quen không nghe cũng giảm 6,1 điểm. Lời chào vì vậy ứng với khoảng <b>40–60%</b> mức giảm chung, tùy có trừ phần khách nào cũng giảm hay không."
+how = "Để tìm nguyên nhân, tôi xét mọi cuộc bắt máy, không chỉ khách mới. Tỷ lệ chung giảm <b>19,4 điểm</b>. Gọi nhiều khách lạ hơn (từ 54% lên 80% số cuộc) giải thích khoảng 5,7 điểm. Khách lạ là người chưa từng nói quá 30 giây, và chỉ họ nghe lời chào. Nhóm này giảm 17,5 điểm, còn khách quen không nghe cũng giảm 6,1 điểm. Lời chào vì vậy ứng với khoảng <b>40–60%</b> mức giảm chung, tùy có trừ phần khách nào cũng giảm hay không."
 do = "Rút lời chào còn 3–4 giây, kèm A/B test 3 tuần."
 result = "Công ty rút lời chào còn một nửa. 5 ngày đầu tăng lại 7,2 điểm."
 state = "So trước và sau, chưa qua A/B test. Cần ít nhất 4 tuần để kết luận."
@@ -106,7 +104,7 @@ num = "62%"
 num_note = "lead về ngoài giờ làm việc"
 chart = "chain"
 cap = "Ba bằng chứng nối nhau"
-how = ""
+how = "Tôi đo ở 3 chiến dịch. Trong số lead có cuộc gọi qua tổng đài, chỉ <b>1,6%</b> được gọi trong 15 phút và 5,9% trong 1 giờ. 77% lead không có cuộc gọi nào trên tổng đài, nên tôi đề xuất gọi hết qua tổng đài để đo được."
 do = "Có ca trực tối, tin nhắn tự động ngoài giờ, và gọi lead đêm ngay đầu giờ sáng."
 result = "Lãnh đạo chốt cơ chế nhắc khi lead chờ quá 15 phút."
 state = "Chưa có số đo trước và sau."
@@ -127,7 +125,7 @@ state = "Kiểm trên dữ liệu cũ. Chưa có số từ page mới."
 phase = ["Chưa có lời chào", "Có lời chào", "Lời chào ngắn"]
 points = "điểm"
 slope = ["Chi phí mỗi lead mới <b>+62%</b>", "Tỷ lệ mua <b>2,5% lên 3,0%</b>", "Tổng lead <b>−49%</b>"]
-chain = ["lead về ngoài giờ làm việc, riêng 19h–23h là 26%", "lượt đăng ký lại diễn ra trong vòng 1 giờ: khách đang chờ", "lead được chia cho nhân viên trong 10 giây: chỗ chậm là lúc gọi"]
+chain = ["lead về ngoài giờ làm việc, riêng 19h–23h là 26%", "lượt đăng ký lại diễn ra trong vòng 1 giờ: có thể khách đang chờ", "lead được chia cho nhân viên trong 10 giây: khâu chia không chậm"]
 share = ["Lead", "Người mua"]
 
 [before]
@@ -196,7 +194,7 @@ data = "Nhà bán quà tặng ở Anh, 5.100 sản phẩm, đơn hàng 12/2009 �
 limit = "Giả định biên lãi 40%, chi phí giữ hàng 25% mỗi năm, hàng về sau 4 tuần. Đơn sỉ thật ra bán rẻ hơn giá trung bình 17%; tính theo giá đó thì còn 92.000 và 53.000 bảng. Đây là phép chạy lại đơn cũ, chưa phải kết quả thật."
 
 [ab]
-text = "Tôi cũng phân tích một A/B test thật trên 90.189 người chơi: dời cổng chờ từ màn 30 sang màn 40 làm tỷ lệ quay lại sau 7 ngày giảm 0,82 điểm, nên giữ ở màn 30."
+text = "Tôi cũng phân tích một A/B test thật trên 90.189 người chơi: dời cổng chờ từ màn 30 sang màn 40 làm tỷ lệ quay lại sau 7 ngày giảm 0,82 điểm, nên giữ ở màn 30. Hai nhóm lệch số người hơn mức ngẫu nhiên (p = 0,009), nên cần kiểm tra cách chia nhóm trước khi chốt."
 link = "Xem A/B test"
 rest = "Các dự án còn lại trên GitHub"
 
@@ -215,7 +213,7 @@ skills = [
   ["Power BI", "Model lãnh đạo có 4 bảng fact, khoảng 400 measure. Hai báo cáo cá nhân lưu dạng văn bản (PBIP) nên đọc được từng measure.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/powerbi", "Xem file PBIP"],
   ["Superset", "12 dashboard đang chạy ở công ty.", "", ""],
   ["Python", "Nạp dữ liệu qua API, đối soát, mô hình và kiểm thử tự động.", "https://github.com/VuHongVi/marketing-budget-allocation/tree/main/src", "Xem mã Python"],
-  ["Thống kê", "Khoảng tin cậy, A/B test, tính trước độ nhạy của thử nghiệm.", "https://github.com/VuHongVi/cookie-cats-ab-test", "Xem A/B test"],
+  ["Thống kê", "Khoảng tin cậy, A/B test, tính trước cỡ mẫu cần cho thử nghiệm.", "https://github.com/VuHongVi/cookie-cats-ab-test", "Xem A/B test"],
   ["Excel", "File đối soát, Power Query, macro VBA.", "", ""],
 ]
 ai_t = "Tôi dùng AI thế nào"
@@ -226,7 +224,7 @@ title = "Học vấn"
 rows = [
   ["9/2026 đến 3/2028 (dự kiến)", "Trường Đại học Giao thông Vận tải", "Cử nhân Công nghệ thông tin, hệ liên thông"],
   ["2023 đến 2025", "Cao đẳng FPT Polytechnic", "Xử lý dữ liệu, GPA 3,9/4,0"],
-  ["2017 đến 2022", "Đại học Kinh tế Quốc dân", "Công nghệ thông tin"],
+  ["2017 đến 2022", "Đại học Kinh tế Quốc dân", "Theo học ngành Công nghệ thông tin"],
 ]
 
 [contact]
