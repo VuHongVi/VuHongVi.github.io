@@ -956,7 +956,7 @@ html.vt-theme::view-transition-new(root){z-index:2}
 
  <section class="sec" id="side" aria-labelledby="sideT">
   <p class="sk"><b>04</b><span data-t2="sideK">Dự án khác</span></p>
-  <h2 class="h2" id="sideT" data-t2="sideT">Các dự án khác trên dữ liệu công khai</h2>
+  <h2 class="h2" id="sideT" data-t2="sideT">Các dự án khác</h2>
   <p class="lede" data-t2="sideL">Bấm vào thẻ để xem câu hỏi, dữ liệu và cách kiểm tra số.</p>
     <div class="filters" id="filters" role="group" aria-label="Lọc theo lĩnh vực"></div>
   <div class="cards" id="cards"></div>
@@ -1021,7 +1021,7 @@ vi:{nProj:"Dự án",nHow:"Cách tôi làm việc",nExp:"Kinh nghiệm",nCon:"Li
  vOk:"Vé lỗi bị chặn ở cổng kiểm thử. Quyết định vẫn là Google.",
  vBad:(w,r)=>`Quyết định đã đổi sai: ngân sách sẽ dồn cho ${w} thay vì Google, vì ${r}.`,vLeak:"Dữ liệu lỗi đã vào báo cáo. Quyết định chưa đổi, nhưng doanh thu đang sai.",
  rDup:"đơn trùng",rDate:"đơn thiếu ngày",rCur:"sai đơn vị tiền",and:" và "},
-en:{nProj:"Projects",nHow:"How I work",nExp:"Experience",nCon:"Contact",status:"Open to Data Analyst roles · Hanoi",role2:"Marketing · E-commerce",pf1:"lower cost per lead after my proposals",pf2:"Superset dashboards I built, in daily use",pf3v:"1 year",pf3:"Data Analyst at Minh Tri Thanh Academy",toolsL:"Tools used in the projects",shotCap:"The real Power BI report from the ad budget project, Decision page.",shotLink:"See the project",
+en:{nProj:"Projects",nHow:"How I work",nExp:"Experience",nCon:"Contact",status:"Open to Data Analyst roles · Hanoi",role2:"Marketing · E-commerce",pf1:"lower cost per lead after my proposals",pf2:"live Superset dashboards I built",pf3v:"1 year",pf3:"Data Analyst at Minh Tri Thanh Academy",toolsL:"Tools used in the projects",shotCap:"The real Power BI report from the ad budget project, Decision page.",shotLink:"See the project",
  pitch:"Turning data into <em>insight</em>, standardising metrics, guiding business decisions.",cta1:"See projects",cta2:"Download CV",
  mT:"Try to break my data",note:"Each ticket is one order.",demo:"Illustrative data.",eDup:"+ Duplicate order",eDate:"+ Missing date",eDateS:"date: ??/??",eCur:"+ Wrong currency unit",
  tests:"DATA TESTS",on:"ON",off:"OFF",reset:"Start over",s1:"Source",s1d:"Orders and ad spend from 3 channels",s2:"Clean",s2d:"Fix data types, channel names",s3:"Model",s3d:"fact_orders joined to dim_channel, dim_date",
@@ -1223,7 +1223,7 @@ const S={
  p1:{vi:"Quyết định cần đưa ra",en:"The decision"},p2:{vi:"Kiến trúc dữ liệu",en:"Data architecture"},p3:{vi:"Cách đã chọn và cách đã bỏ",en:"Chosen and rejected"},
  p4:{vi:"Kiểm tra số liệu",en:"How the numbers were checked"},p5:{vi:"Kết quả và đề xuất",en:"Result and recommendations"},p6:{vi:"Giới hạn",en:"Limits"},
  p2l:{vi:"Bấm vào từng chặng để xem chặng đó làm gì, dùng công cụ gì và được kiểm tra thế nào.",en:"Click a stage to see what it does, which tools it uses and how it is checked."},
- sideK:{vi:"Dự án khác",en:"Other projects"},sideT:{vi:"Các dự án khác trên dữ liệu công khai",en:"Other projects on public data"},
+ sideK:{vi:"Dự án khác",en:"Other projects"},sideT:{vi:"Các dự án khác",en:"Other projects"},
  sideL:{vi:"Bấm vào thẻ để xem câu hỏi, dữ liệu và cách kiểm tra số.",en:"Click a card for the question, the data and how the numbers were checked."},
  howK:{vi:"Cách tôi làm việc",en:"How I work"},howT:{vi:"Quy trình và công cụ",en:"Process and tools"},
  howL:{vi:"Mỗi bước ghi công cụ đã dùng và dự án đã dùng nó. Bấm tên dự án để mở chi tiết.",en:"Each step lists its tools and the projects that used them. Click a project to open it."},
@@ -1383,9 +1383,10 @@ const NAMES={main:{vi:"Ngân sách quảng cáo",en:"Ad budget"},ga4:{vi:"GA4",e
 const JOBS=[
  {when:{vi:"12/2025 đến nay",en:"Dec 2025 to now"},role:"Data Analyst",org:"Minh Trí Thành Academy",sub:{vi:"Giáo dục và đào tạo · Hà Nội",en:"Education and training · Hanoi"},
   res:[
-   [{vi:"Chi phí mỗi lead giảm 29%",en:"Cost per lead down 29%"},{vi:"sau khi các đề xuất của tôi được áp dụng: chấm điểm lead nóng, ấm, lạnh; chuyển từ Lead Form sang Messenger và landing page; có tư vấn trực giờ cao điểm. Tỷ lệ chốt tăng khoảng 50%.",en:"after my proposals were put in place: hot, warm and cold lead scoring; Messenger and landing pages instead of Lead Forms; live advisers at peak hours. Close rate rose ~50%."}],
-   [{vi:"4 vấn đề chiếm hơn 90% lead ra đơn",en:"4 problems behind 90%+ of converting leads"},{vi:"dựng ma trận nội dung từ dữ liệu lead và đơn, làm căn cứ viết quảng cáo.",en:"a content matrix built from lead and order data, used to brief the ads."}],
-   [{vi:"Giảm khoảng 75% thời gian làm báo cáo",en:"~75% less report preparation time"},{vi:"thay việc gộp Excel thủ công bằng Power Query và SQL, nạp tăng dần bằng Python và n8n.",en:"replacing manual Excel work with Power Query and SQL, incremental loads with Python and n8n."}],
+   [{vi:"Chi phí mỗi lead giảm 29%",en:"Cost per lead down 29%"},{vi:"sau khi các đề xuất của tôi được áp dụng: chấm điểm lead nóng, ấm, lạnh; chuyển từ Lead Form sang Messenger và landing page; có tư vấn trực giờ cao điểm.",en:"after my proposals were put in place: hot, warm and cold lead scoring; Messenger and landing pages instead of Lead Forms; live advisers at peak hours."}],
+   [{vi:"Tỷ lệ chốt tăng khoảng 50%",en:"Close rate up about 50%"},{vi:"tức thêm 1,3 điểm, sau khi công ty áp dụng cách phân loại lead tôi đề xuất và có tổng đài gọi lead. Đây là so trước và sau; nguồn lead cũng đổi nên chưa kết luận được nguyên nhân.",en:"or 1.3 points, after the company adopted the lead grading I proposed and a call centre took over the calls. This is a before-and-after comparison; lead sources changed too, so I do not claim a cause."}],
+   [{vi:"4 nhóm vấn đề chiếm khoảng 90%",en:"4 problem groups cover about 90%"},{vi:"số khách mua có nêu vấn đề khi đăng ký. Tôi dựng ma trận nội dung từ đó, làm căn cứ viết quảng cáo.",en:"of buyers who named a problem at sign-up. I turned them into a content matrix used to brief the ads."}],
+   [{vi:"Làm báo cáo từ khoảng 1 ngày còn 2 giờ",en:"Report prep cut from about 1 day to 2 hours"},{vi:"nhờ thay việc gộp Excel thủ công bằng Power Query và SQL, nạp tăng dần bằng Python và n8n.",en:"by replacing manual Excel work with Power Query and SQL, with incremental loads in Python and n8n."}],
    [{vi:"99% đơn hàng khớp được với lead",en:"99% of orders matched to leads"},{vi:"gộp lead, đơn, cuộc gọi và hoạt động học viên từ ERP, CRM, data lake (Athena) và Excel vào một mô hình, đặt quy tắc khớp khóa và lọc trùng.",en:"leads, orders, calls and learner activity from ERP, CRM, the data lake (Athena) and Excel in one model, with key matching and dedup rules."}],
    [{vi:"12 dashboard Superset đang chạy",en:"12 live Superset dashboards"},{vi:"và một dashboard Power BI cho lãnh đạo (4 bảng fact, khoảng 400 measure DAX), theo dõi mục tiêu tới từng nhân viên.",en:"plus a Power BI leadership dashboard (4 fact tables, ~400 DAX measures) tracking targets down to each staff member."}],
    [{vi:"Mỗi KPI chỉ còn một định nghĩa",en:"One definition per KPI"},{vi:"thống nhất với Marketing, Sales và Kế toán, viết yêu cầu dashboard ERP và hướng dẫn sử dụng cho từng phòng.",en:"agreed with Marketing, Sales and Accounting, with ERP dashboard requirements and guides for each team."}]
@@ -1430,10 +1431,10 @@ const CASES={
  lbl:{q:{vi:"Câu hỏi",en:"Question"},d:{vi:"Đề xuất",en:"Proposal"},r:{vi:"Kết quả",en:"Result"}},
  list:[
  {q:{vi:"Vì sao khách mới nói chuyện ngắn hẳn đi?",en:"Why did new customers start hanging up sooner?"},
-  h:{vi:"Lời chào ghi âm gây khoảng một nửa mức giảm.",en:"The recorded greeting caused about half of the drop."},
+  h:{vi:"Lời chào ghi âm có khả năng chiếm khoảng một nửa mức\u00a0giảm.",en:"The recorded greeting likely explains about half of the drop."},
   ch:"phase",
   cap:{vi:"Khách mới nói quá 30 giây ở lần gọi đầu",en:"New customers talking over 30 seconds on the first call"},
-  how:{vi:"Cách tách nguyên nhân: khách lạ nghe lời chào giảm <b>17,5 điểm</b>, khách quen không nghe chỉ giảm <b>6,1 điểm</b>.",en:"How I isolated it: strangers who heard the greeting fell <b>17.5 points</b>, returning customers who skipped it only <b>6.1</b>."},
+  how:{vi:"Cách tách nguyên nhân: khách lạ nghe lời chào giảm <b>17,5 điểm</b>, khách quen không nghe cũng giảm <b>6,1 điểm</b>. Tính ra, lời chào ứng với khoảng <b>40–60%</b> mức giảm chung.",en:"How I isolated it: strangers who heard the greeting fell <b>17.5 points</b>; returning customers who skipped it also fell <b>6.1</b>. That puts the greeting at roughly <b>40–60%</b> of the overall drop."},
   d:{vi:"Rút lời chào còn 3–4 giây, kèm A/B test 3 tuần.",en:"Cut the greeting to 3–4 seconds, with a 3-week A/B test."},
   r:{vi:"Công ty rút lời chào còn một nửa. 5 ngày đầu: +7,2 điểm.",en:"The greeting was cut by half. First 5 days: +7.2 points."},
   st:{vi:"Đo trước và sau, chưa qua A/B test",en:"Before and after, no A/B test"}},
