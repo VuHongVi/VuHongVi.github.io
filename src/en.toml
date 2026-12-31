@@ -41,14 +41,14 @@ tools = "SQL (Athena, SQL Server, BigQuery), Power BI (DAX), Superset, Python, E
 cta_cv = "Download CV (PDF)"
 cta_work = "See my work"
 nums = [
-  ["29%", "lower cost per lead after my proposals were put in place"],
+  ["29%", "lower cost per lead after <a href=\"#exp\">my proposals</a> were put in place"],
   ["12", "Superset dashboards I built, all live"],
   ["1 day to 2 hours", "to prepare one round of reports, with Power Query, SQL and Python instead of manual Excel work"],
 ]
 slides = [
-  ["decision", "#project", "Ad budget for 90 shops", "Decision page of the Power BI report on ad budgets: how much money to move, the expected gain and its 95% interval."],
-  ["ga4", "#ga4", "Holiday sales of the Google store", "Overview page of the Power BI report on GA4 data: revenue, orders and conversion rate."],
-  ["clv", "#stock", "Stock of a wholesaler", "Decision page of the Power BI report on inventory: what three ordering rules cost."],
+  ["decision", "#project", "Ad budget for 90 shops", "Decision page of the Power BI report on ad budgets: move $44,410 a week between channels in 73 of 90 shops, for an expected $46,338 more net sales."],
+  ["ga4", "#ga4", "Holiday sales of the Google store", "Overview page of the Power BI report on GA4 data: daily revenue up 103% in the holiday season."],
+  ["clv", "#stock", "Stock of a wholesaler", "Decision page of the Power BI report on inventory: a new ordering rule cuts cost by about £123,000 a year if every bulk customer accepts a delivery date."],
 ]
 slide_note = "Power BI reports from personal projects, public data"
 
@@ -150,6 +150,7 @@ facts = [
   ["Tools", "SQL and dbt on DuckDB, Python, Power BI, GitHub Actions"],
   ["Method", "AI helped write the code, <a href=\"#ai\">see the note</a>"],
 ]
+s2_tag = "Model estimate, not an actual result"
 s2_t = "Moving 3.2% of the budget could add $46,300 a week"
 s2 = "<p>A plain regression overstates the effect of ads, because budgets tend to rise when demand rises. I measured again on <strong>188 times a shop cut a channel by at least 80%, or brought it back</strong>, then split the money again in 73 shops. Total spend stays the same and net sales are expected to rise 0.4%.</p><p><strong>The figure is not certain.</strong> I tried seven definitions of “switched off”: all show a gain, but for four of them the interval includes zero. The next step is to switch Meta off in one place for 4 weeks.</p>"
 c2_h = "How sure is the figure?"
@@ -166,6 +167,7 @@ c3_sub = ["this plan", "$157,500 less spend a week", "$129,300 less spend a week
 c3_n = "Thousand US dollars, 40% gross margin. Bar: 95% interval."
 fig = "The Decision page of the Power BI report. Change a filter and DAX recomputes the 95% interval."
 more = "See the full version: seven steps, simulator, SQL"
+sql_link = "Run the SQL"
 more_note = "Why I do not simply cut spend. Move the budget yourself, query the data in SQL, and see why I chose each method."
 
 [side]

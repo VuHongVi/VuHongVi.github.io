@@ -321,9 +321,9 @@ def home(t, lang):
  <h2 id="project-t" style="max-width:24ch">{p['title']}</h2>
  <p class="lede">{p['lede']}</p>
  <dl class="facts">{facts}</dl>
- <div class="stp ans"><div><h3>{p['s2_t']}</h3><div class="in">{p['s2']}</div></div>
+ <div class="stp ans"><div><p class="kick">{p['s2_tag']}</p><h3>{p['s2_t']}</h3><div class="in">{p['s2']}</div></div>
  <figure class="pic"><picture><source media="(max-width:600px)" srcset="/img/decision-crop.webp">{picture("decision", h['slides'][0][3], "(max-width:860px) 94vw, 660px")}</picture><figcaption>{p['fig']}</figcaption></figure></div>
- <div class="go"><a class="btn pri" href="{DEEP[lang]}">{p['more']}</a><a class="lk" href="{GITHUB}/marketing-budget-allocation" target="_blank" rel="noopener">{u['github']}</a><p>{p['more_note']}</p></div>
+ <div class="go"><a class="btn pri" href="{DEEP[lang]}">{p['more']}</a><a class="lk" href="{DEEP[lang]}#sql">{p['sql_link']}</a><a class="lk" href="{GITHUB}/marketing-budget-allocation" target="_blank" rel="noopener">{u['github']}</a><p>{p['more_note']}</p></div>
 </section>
 
 <section class="sec wrap" id="side" aria-labelledby="side-t">

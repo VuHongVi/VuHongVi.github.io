@@ -41,14 +41,14 @@ tools = "SQL (Athena, SQL Server, BigQuery), Power BI (DAX), Superset, Python, E
 cta_cv = "Tải CV (PDF)"
 cta_work = "Xem việc tôi làm"
 nums = [
-  ["29%", "chi phí mỗi lead giảm, sau khi các đề xuất của tôi được áp dụng"],
+  ["29%", "chi phí mỗi lead giảm, sau khi <a href=\"#exp\">các đề xuất của tôi</a> được áp dụng"],
   ["12", "dashboard Superset tôi dựng, đang chạy"],
   ["1 ngày còn 2 giờ", "làm một kỳ báo cáo, nhờ thay việc gộp Excel bằng Power Query, SQL và Python"],
 ]
 slides = [
-  ["decision", "#project", "Ngân sách quảng cáo cho 90 cửa hàng", "Trang Quyết định của báo cáo Power BI về ngân sách quảng cáo: số tiền nên chuyển, lợi ích dự kiến và khoảng tin cậy 95%."],
-  ["ga4", "#ga4", "Doanh thu mùa lễ của cửa hàng Google", "Trang Tổng quan của báo cáo Power BI trên dữ liệu GA4: doanh thu, đơn hàng và tỷ lệ chuyển đổi."],
-  ["clv", "#stock", "Tồn kho của một nhà bán sỉ", "Trang Quyết định của báo cáo Power BI về tồn kho: chi phí của ba quy tắc đặt hàng."],
+  ["decision", "#project", "Ngân sách quảng cáo cho 90 cửa hàng", "Trang Quyết định của báo cáo Power BI về ngân sách quảng cáo: nên chuyển 44.410 USD mỗi tuần giữa các kênh ở 73 trên 90 cửa hàng, doanh thu thuần dự kiến tăng 46.338 USD."],
+  ["ga4", "#ga4", "Doanh thu mùa lễ của cửa hàng Google", "Trang Tổng quan của báo cáo Power BI trên dữ liệu GA4: doanh thu mỗi ngày mùa lễ tăng 103%."],
+  ["clv", "#stock", "Tồn kho của một nhà bán sỉ", "Trang Quyết định của báo cáo Power BI về tồn kho: quy tắc đặt hàng mới giảm khoảng 123.000 bảng mỗi năm nếu mọi khách mua sỉ chịu hẹn ngày giao."],
 ]
 slide_note = "Báo cáo Power BI từ dự án cá nhân, dữ liệu công khai"
 
@@ -150,6 +150,7 @@ facts = [
   ["Công cụ", "SQL và dbt trên DuckDB, Python, Power BI, GitHub Actions"],
   ["Cách làm", "Có dùng AI để viết mã, <a href=\"#ai\">xem ghi chú</a>"],
 ]
+s2_tag = "Ước tính từ mô hình, chưa phải kết quả thật"
 s2_t = "Chia lại 3,2% ngân sách, có thể thêm 46.300 USD mỗi tuần"
 s2 = "<p>Hồi quy thường đánh giá quảng cáo cao hơn thực tế, vì ngân sách hay tăng đúng lúc nhu cầu tăng. Tôi đo lại bằng <strong>188 lần một cửa hàng cắt ít nhất 80% tiền của một kênh, hoặc bật lại kênh đó</strong>, rồi chia lại tiền ở 73 cửa hàng. Tổng chi giữ nguyên, doanh thu thuần dự kiến tăng 0,4%.</p><p><strong>Con số này chưa chắc chắn.</strong> Tôi thử bảy cách định nghĩa “tắt kênh”: cách nào cũng cho kết quả dương, nhưng bốn cách có khoảng tin cậy bao gồm cả số 0. Bước tiếp theo là tắt thử Meta ở một nơi trong 4 tuần.</p>"
 c2_h = "Con số chắc tới đâu?"
@@ -166,6 +167,7 @@ c3_sub = ["kế hoạch này", "chi ít hơn 157.500 USD mỗi tuần", "chi ít
 c3_n = "Nghìn USD, biên lãi gộp 40%. Thanh ngang: khoảng tin cậy 95%."
 fig = "Trang Quyết định trong báo cáo Power BI. Đổi bộ lọc thì khoảng tin cậy 95% được tính lại ngay trong DAX."
 more = "Xem bản đầy đủ: bảy bước, mô phỏng, SQL"
+sql_link = "Chạy thử câu SQL"
 more_note = "Vì sao không cắt bớt chi, kéo thử ngân sách, hỏi dữ liệu bằng SQL, và xem vì sao tôi chọn từng cách làm."
 
 [side]
